@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-VITALIt-OS Setup
+GA-OS Setup
 Enterprise Hospital Management System
 """
 
@@ -13,14 +13,14 @@ with open("requirements.txt", "r", encoding="utf-8") as fh:
     requirements = [line.strip() for line in fh if line.strip() and not line.startswith("#")]
 
 setup(
-    name="vitalit-os",
+    name="GA-os",
     version="1.0.0",
-    author="VITALIt-OS Team",
-    author_email="support@vitalit-os.com",
+    author="GA-OS Team",
+    author_email="support@GA-os.com",
     description="Enterprise Hospital Management System",
     long_description=long_description,
     long_description_content_type="text/markdown",
-    url="https://github.com/your-username/vitalit-os",
+    url="https://github.com/your-username/GA-os",
     packages=find_packages(),
     classifiers=[
         "Development Status :: 4 - Beta",
@@ -36,7 +36,7 @@ setup(
     install_requires=requirements,
     entry_points={
         "console_scripts": [
-            "vitalit=main:main",
+            "GA-os=main:main",
         ],
     },
     include_package_data=True,

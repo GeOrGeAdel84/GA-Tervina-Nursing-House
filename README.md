@@ -1,6 +1,6 @@
 # 🏥 GA Tervina Nursing House
 
-[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE) ![Stars](https://img.shields.io/github/stars/basedavishkar/vitalit-os?style=social) ![Issues](https://img.shields.io/github/issues/basedavishkar/vitalit-os) ![PRs](https://img.shields.io/github/issues-pr/basedavishkar/vitalit-os)
+[![License](https://img.shields.io/badge/License-GA-green.svg)](LICENSE) ![Stars](https://img.shields.io/github/stars/basedavishkar/vitalit-os?style=social) ![Issues](https://img.shields.io/github/issues/basedavishkar/vitalit-os) ![PRs](https://img.shields.io/github/issues-pr/basedavishkar/vitalit-os)
 
 
 

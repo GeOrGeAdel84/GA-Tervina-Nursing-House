@@ -25,7 +25,7 @@ Clone the repo:
 
 ```bash
 git clone https://github.com/basedavishkar/vitalit-os.git
-cd vitalit-os
+cd F:\GA_Tervina Nursing House
 ```
 
 ### ⬅️ Backend (FastAPI)

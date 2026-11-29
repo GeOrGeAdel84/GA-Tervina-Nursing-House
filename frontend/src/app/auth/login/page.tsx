@@ -33,7 +33,7 @@ export default function LoginPage() {
     localStorage.setItem('GA_language', nextLanguage);
   };
   const t = language === 'ar' ? {
-    system: 'نظام إدارة الرعاية الصحية', transform: 'طوّر إدارة الرعاية الصحية',
+    system: 'نظام إدارة الرعاية الصحية', transform: 'حوّل إدارة الرعاية الصحية إلى تجربة أذكى',
     description: 'بسّط رعاية المرضى، وأدر المواعيد، وحسّن عمليات الرعاية الصحية عبر منصتنا المتكاملة.',
     records: 'إدارة سجلات المرضى', appointments: 'جدولة المواعيد', billing: 'الفواتير والمدفوعات', analytics: 'التحليلات والتقارير',
     patients: 'مريض', doctors: 'طبيب', uptime: 'وقت التشغيل', welcome: 'مرحبًا بعودتك',

@@ -111,7 +111,7 @@ export function Sidebar() {
         {!collapsed && (
           <div className="flex items-center gap-3 min-w-0">
             <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center shadow-lg">
-              <GALogo size={30} />
+              <GALogo size={34} />
             </div>
             <div className="flex-1 min-w-0">
               <h1 className="text-xl font-bold text-gray-900 truncate">{t("GA Tervina Nursing")}</h1>

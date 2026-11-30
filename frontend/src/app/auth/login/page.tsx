@@ -10,10 +10,13 @@ import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import toast from 'react-hot-toast';
 
+// Kept in memory only, so typed values survive the remount a language switch causes.
+const loginDraft = { username: '', password: '' };
+
 export default function LoginPage() {
   const { language, setLanguage } = useLanguage();
-  const [username, setUsername] = useState('');
-  const [password, setPassword] = useState('');
+  const [username, setUsername] = useState(loginDraft.username);
+  const [password, setPassword] = useState(loginDraft.password);
   const [isLoading, setIsLoading] = useState(false);
   const { login } = useAuth();
   const router = useRouter();
@@ -45,6 +48,8 @@ export default function LoginPage() {
 
     try {
       await login(username, password);
+      loginDraft.username = '';
+      loginDraft.password = '';
       toast.success(t.welcomeToast);
       router.replace(ROUTES.DASHBOARD);
     } catch (err: any) {
@@ -179,7 +184,7 @@ export default function LoginPage() {
                   <Input
                     type="text"
                     value={username}
-                    onChange={(e) => setUsername(e.target.value)}
+                    onChange={(e) => { loginDraft.username = e.target.value; setUsername(e.target.value); }}
                     placeholder={t.usernamePlaceholder}
                     required
                     disabled={isLoading}
@@ -192,7 +197,7 @@ export default function LoginPage() {
                   <Input
                     type="password"
                     value={password}
-                    onChange={(e) => setPassword(e.target.value)}
+                    onChange={(e) => { loginDraft.password = e.target.value; setPassword(e.target.value); }}
                     placeholder={t.passwordPlaceholder}
                     required
                     disabled={isLoading}

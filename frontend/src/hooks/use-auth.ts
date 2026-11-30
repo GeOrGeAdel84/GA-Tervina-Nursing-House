@@ -78,14 +78,11 @@ export function useAuth() {
 
   const login = useCallback(async (username: string, password: string) => {
     try {
-      console.log('Login attempt:', { username, password });
-      
       // Clear any existing auth state before attempting login
       clearAuthStorage()
       setAuthState(prev => ({ ...prev, isLoading: true, error: null }))
       
       const response = await authAPI.login({ username, password })
-      console.log('Login response:', response);
       
       if (!response?.access_token || !response?.user) {
         console.error('Invalid login response:', response);

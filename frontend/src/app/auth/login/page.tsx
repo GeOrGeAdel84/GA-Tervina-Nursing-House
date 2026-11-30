@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/hooks/use-auth';
+import { GALogo } from '@/components/brand/GA-Logo';
 import { useLanguage } from '@/lib/i18n/LanguageProvider';
 import { ROUTES } from '@/lib/constants';
 import { Button } from '@/components/ui/button';
@@ -77,7 +78,7 @@ export default function LoginPage() {
           {/* Logo */}
           <div className="mb-8">
             <div className="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-2xl flex items-center justify-center mb-4">
-              <span className="text-white font-bold text-2xl">V</span>
+              <GALogo size={42} />
             </div>
             <h1 className="text-4xl font-bold mb-2">GA Tervina Nursing</h1>
             <p className="text-blue-100 text-lg">{t.system}</p>

@@ -8,6 +8,7 @@ import { ROUTES } from '@/lib/constants';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { t } from '@/lib/i18n/translate';
+import { GALogo } from '@/components/brand/GA-Logo';
 
 const NAV = [
   { 
@@ -110,7 +111,7 @@ export function Sidebar() {
         {!collapsed && (
           <div className="flex items-center gap-3 min-w-0">
             <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center shadow-lg">
-              <span className="text-white font-bold text-lg">V</span>
+              <GALogo size={30} />
             </div>
             <div className="flex-1 min-w-0">
               <h1 className="text-xl font-bold text-gray-900 truncate">{t("GA Tervina Nursing")}</h1>

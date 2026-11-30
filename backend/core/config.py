@@ -7,7 +7,7 @@ import secrets
 
 class Settings(BaseSettings):
     # Application
-    APP_NAME: str = "VITALIt Healthcare System"
+    APP_NAME: str = "GA Tervina Nursing Healthcare System"
     APP_VERSION: str = "1.0.0"
     DEBUG: bool = True  # Enable debug mode for development
     DEV_MODE: bool = True  # Enable development mode by default

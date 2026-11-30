@@ -1,13 +1,14 @@
+// @ts-ignore - Next.js handles global CSS imports through its bundler
 import "./globals.css"
 import type { Metadata, Viewport } from "next"
 import { Toaster } from "react-hot-toast"
 import { ThemeProvider } from "@/components/providers/theme-provider"
 
 export const metadata: Metadata = {
-  title: "VITALIt - Premium Healthcare Management System",
+  title: "GA Tervina Nursing - Premium Healthcare Management System",
   description: "Modern, Apple-inspired healthcare management system for hospitals and clinics",
   keywords: "healthcare, hospital management, medical software, patient care",
-  authors: [{ name: "VITALIt Team" }],
+  authors: [{ name: "GeOrGe Adel" }],
 }
 
 export const viewport: Viewport = {

@@ -1,4 +1,4 @@
-// API Types for VITALIt Healthcare System
+// API Types for GA Tervina Nursing Healthcare System
 
 export interface DashboardStats {
   totalPatients: number;

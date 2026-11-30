@@ -149,7 +149,7 @@ export default function DashboardPage() {
       <div className="space-y-2">
         <h1 className="text-4xl font-bold text-gray-900 tracking-tight">Dashboard</h1>
         <p className="text-lg text-gray-600">
-          Welcome to VITALIt. Here's an overview of your healthcare system.
+          Welcome to GA Tervina Nursing. Here's an overview of your healthcare system.
         </p>
       </div>
 

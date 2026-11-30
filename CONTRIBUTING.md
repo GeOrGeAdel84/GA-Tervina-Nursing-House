@@ -1,6 +1,6 @@
-# Contributing to VITALIt-OS
+# Contributing to GA Tervina Nursing
 
-VITALIt-OS is a fast, open-source hospital management system built with FastAPI + Next.js + Tailwind CSS.
+GA Tervina Nursing is a fast, open-source hospital management system built with FastAPI + Next.js + Tailwind CSS.
 
 ---
 

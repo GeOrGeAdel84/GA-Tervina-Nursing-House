@@ -1,6 +1,6 @@
-# 🏥 VITALIt — System Architecture (2025+)
+# 🏥 GA Tervina Nursing — System Architecture (2025+)
 
-VITALIt is a modern, modular Hospital Management System (HMS) designed to streamline clinical operations across roles including doctors, nurses, receptionists, and admins. Built with a scalable frontend-backend split, this architecture ensures long-term maintainability and extension-readiness.
+GA Tervina Nursing is a modern, modular Hospital Management System (HMS) designed to streamline clinical operations across roles including doctors, nurses, receptionists, and admins. Built with a scalable frontend-backend split, this architecture ensures long-term maintainability and extension-readiness.
 
 ---
 

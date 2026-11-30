@@ -112,7 +112,7 @@ export function Sidebar() {
               <span className="text-white font-bold text-lg">V</span>
             </div>
             <div className="flex-1 min-w-0">
-              <h1 className="text-xl font-bold text-gray-900 truncate">VITALIt</h1>
+              <h1 className="text-xl font-bold text-gray-900 truncate">GA Tervina Nursing</h1>
               <p className="text-xs text-gray-500 truncate">Healthcare Management</p>
             </div>
           </div>

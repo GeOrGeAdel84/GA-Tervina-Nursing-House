@@ -19,7 +19,7 @@ describe('LoginPage', () => {
   it('should render login form', () => {
     render(<LoginPage />)
 
-    expect(screen.getByText('VITALIt')).toBeInTheDocument()
+    expect(screen.getByText('GA Tervina Nursing')).toBeInTheDocument()
     expect(screen.getByText('Healthcare Management System')).toBeInTheDocument()
     expect(screen.getByLabelText(/username/i)).toBeInTheDocument()
     expect(screen.getByLabelText(/password/i)).toBeInTheDocument()

@@ -27,7 +27,7 @@ export default function DashboardLayout({
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="text-center space-y-4">
           <LoadingSpinner size="lg" />
-          <p className="text-muted-foreground">Loading VITALIt...</p>
+          <p className="text-muted-foreground">Loading GA</p>
         </div>
       </div>
     );

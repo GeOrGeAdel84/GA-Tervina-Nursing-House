@@ -28,7 +28,7 @@ describe('Sidebar', () => {
   it('should render logo and brand name', () => {
     render(<Sidebar />)
 
-    expect(screen.getByText('VITALIt')).toBeInTheDocument()
+    expect(screen.getByText('GA Tervina Nursing')).toBeInTheDocument()
     expect(screen.getByText('Healthcare')).toBeInTheDocument()
   })
 

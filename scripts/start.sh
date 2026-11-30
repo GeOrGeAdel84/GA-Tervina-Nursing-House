@@ -66,7 +66,7 @@ init_app() {
 
 # Start application
 start_app() {
-    log "Starting VITALIt Healthcare System..."
+    log "Starting GA Tervina Nursing Healthcare System..."
     exec "$@"
 }
 

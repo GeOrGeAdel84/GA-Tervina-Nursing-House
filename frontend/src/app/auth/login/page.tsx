@@ -257,7 +257,7 @@ export default function LoginPage() {
 
           {/* Footer */}
           <div className="text-center">
-            <p className="text-xs text-gray-500">© 2024 GA Healthcare Management System</p>
+            <p className="text-xs text-gray-500">© 2027 GA Healthcare Management System</p>
           </div>
         </div>
       </div>

@@ -1,6 +1,12 @@
+"use client"
+
 import Image from "next/image"
+import { usePathname } from "next/navigation"
 
 export function Watermark() {
+  const pathname = usePathname()
+  if (pathname === "/") return null
+
   return (
     <div
       aria-hidden="true"

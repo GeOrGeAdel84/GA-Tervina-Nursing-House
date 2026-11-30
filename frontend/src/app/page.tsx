@@ -1,5 +1,6 @@
 'use client'
 
+import { clearAuthStorage } from '@/lib/auth-storage'
 import { useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { ROUTES } from '@/lib/constants'
@@ -17,7 +18,7 @@ export default function HomePage() {
         
         // Clear partial auth states
         if (!token || !userData) {
-          localStorage.clear();
+          clearAuthStorage();
           router.replace(ROUTES.LOGIN);
           return;
         }
@@ -31,12 +32,12 @@ export default function HomePage() {
           router.replace(ROUTES.DASHBOARD);
         } catch (error) {
           console.error('Invalid user data:', error);
-          localStorage.clear();
+          clearAuthStorage();
           router.replace(ROUTES.LOGIN);
         }
       } catch (error) {
         console.error('Auth check failed:', error);
-        localStorage.clear();
+        clearAuthStorage();
         router.replace(ROUTES.LOGIN);
       }
     };

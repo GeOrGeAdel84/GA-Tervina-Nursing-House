@@ -1,3 +1,4 @@
+import { clearAuthStorage } from '@/lib/auth-storage'
 import { useState, useEffect, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
 import { authAPI } from '@/lib/api'
@@ -29,7 +30,7 @@ export function useAuth() {
       
       if (!token || !userData) {
         setAuthState(prev => ({ ...prev, isLoading: false, isAuthenticated: false }))
-        localStorage.clear() // Clear any partial auth state
+        clearAuthStorage() // Clear any partial auth state
         return
       }
 
@@ -46,7 +47,7 @@ export function useAuth() {
       } catch (error) {
         // Token is invalid or expired
         console.error('Auth validation failed:', error)
-        localStorage.clear()
+        clearAuthStorage()
         setAuthState({
           user: null,
           isAuthenticated: false,
@@ -56,7 +57,7 @@ export function useAuth() {
       }
     } catch (error) {
       console.error('Auth check failed:', error)
-      localStorage.clear()
+      clearAuthStorage()
       setAuthState({
         user: null,
         isAuthenticated: false,
@@ -80,7 +81,7 @@ export function useAuth() {
       console.log('Login attempt:', { username, password });
       
       // Clear any existing auth state before attempting login
-      localStorage.clear()
+      clearAuthStorage()
       setAuthState(prev => ({ ...prev, isLoading: true, error: null }))
       
       const response = await authAPI.login({ username, password })
@@ -106,7 +107,7 @@ export function useAuth() {
     } catch (error: any) {
       console.error('Login error:', error);
       // Clear any partial auth state on error
-      localStorage.clear()
+      clearAuthStorage()
       const errorMessage = error.response?.data?.detail || error.message || 'Login failed'
       setAuthState(prev => ({
         ...prev,

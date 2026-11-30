@@ -1,8 +1,9 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/hooks/use-auth';
+import { useLanguage } from '@/lib/i18n/LanguageProvider';
 import { ROUTES } from '@/lib/constants';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -10,28 +11,14 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import toast from 'react-hot-toast';
 
 export default function LoginPage() {
-  const [language, setLanguage] = useState<'en' | 'ar'>('en');
+  const { language, setLanguage } = useLanguage();
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const { login } = useAuth();
   const router = useRouter();
 
-  useEffect(() => {
-    const savedLanguage = localStorage.getItem('GA_language');
-    if (savedLanguage === 'ar' || savedLanguage === 'en') setLanguage(savedLanguage);
-  }, []);
-
-  useEffect(() => {
-    const direction = language === 'ar' ? 'rtl' : 'ltr';
-    document.documentElement.lang = language;
-    document.documentElement.dir = direction;
-  }, [language]);
-
-  const changeLanguage = (nextLanguage: 'en' | 'ar') => {
-    setLanguage(nextLanguage);
-    localStorage.setItem('GA_language', nextLanguage);
-  };
+  const changeLanguage = (nextLanguage: 'en' | 'ar') => setLanguage(nextLanguage);
   const t = language === 'ar' ? {
     system: 'نظام إدارة الرعاية الصحية', transform: 'حوّل إدارة الرعاية الصحية إلى تجربة أذكى',
     description: 'بسّط رعاية المرضى، وأدر المواعيد، وحسّن عمليات الرعاية الصحية عبر منصتنا المتكاملة.',

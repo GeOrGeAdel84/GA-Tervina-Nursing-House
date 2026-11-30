@@ -8,6 +8,7 @@ import { ROUTES } from '@/lib/constants';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { t } from '@/lib/i18n/translate';
+import { TervinaLogo } from '@/components/brand/TervinaLogo';
 import { GALogo } from '@/components/brand/GA-Logo';
 
 const NAV = [
@@ -171,6 +172,12 @@ export function Sidebar() {
       </nav>
 
       {/* User Section - Simplified */}
+      {!collapsed && (
+        <div className="flex justify-center px-6 py-3">
+          <TervinaLogo width={96} />
+        </div>
+      )}
+
       <div className="border-t border-gray-200 p-4">
         {!collapsed && user && (
           <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-xl mb-4">

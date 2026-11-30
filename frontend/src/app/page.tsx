@@ -4,6 +4,7 @@ import { clearAuthStorage } from '@/lib/auth-storage'
 import { useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { ROUTES } from '@/lib/constants'
+import { TervinaLogo } from '@/components/brand/TervinaLogo';
 import { t } from '@/lib/i18n/translate';
 
 export default function HomePage() {
@@ -48,6 +49,7 @@ export default function HomePage() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-50">
       <div className="text-center">
+        <TervinaLogo width={180} priority className="mx-auto mb-6" />
         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
         <p className="text-gray-600">{t("Redirecting to dashboard...")}</p>
       </div>

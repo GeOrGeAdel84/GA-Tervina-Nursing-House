@@ -3,6 +3,7 @@ import "./globals.css"
 import type { Metadata, Viewport } from "next"
 import { Toaster } from "react-hot-toast"
 import { ThemeProvider } from "@/components/providers/theme-provider"
+import { Watermark } from "@/components/brand/Watermark"
 import { LanguageProvider } from "@/lib/i18n/LanguageProvider"
 
 export const metadata: Metadata = {
@@ -30,6 +31,7 @@ export default function RootLayout({
           <LanguageProvider>
             {children}
           </LanguageProvider>
+          <Watermark />
           <Toaster 
             position="top-right"
             toastOptions={{

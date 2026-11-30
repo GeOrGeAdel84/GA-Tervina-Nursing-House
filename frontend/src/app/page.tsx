@@ -50,7 +50,7 @@ export default function HomePage() {
     <main dir={isAr ? 'rtl' : 'ltr'} className="min-h-screen flex flex-col md:flex-row">
       <section className="order-2 md:order-1 flex-1 flex flex-col justify-center px-8 py-12 md:px-16 lg:px-24 bg-white text-center md:text-start">
         <h1 className="text-3xl lg:text-5xl font-bold text-gray-900 leading-snug">
-          {isAr ? <>نظام إدارة<br />دار تيرفينا للتمريض</> : <>Tervina Nursing<br />Care Management</>}
+          {isAr ? 'دار تيرفينا لرعاية المسنين' : 'Tervina Elderly Care Home'}
         </h1>
         <p className="mt-4 text-base lg:text-xl text-gray-500">
           {isAr ? 'رعاية أفضل لكل نزيل، ومتابعة أسهل لفريقك.' : 'Better care for every resident, easier follow-up for your team.'}

@@ -5,10 +5,13 @@ import { useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { ROUTES } from '@/lib/constants'
 import { TervinaLogo } from '@/components/brand/TervinaLogo';
-import { t } from '@/lib/i18n/translate';
+import Link from 'next/link';
+import { useLanguage } from '@/lib/i18n/LanguageProvider';
 
 export default function HomePage() {
   const router = useRouter()
+  const { language } = useLanguage()
+  const isAr = language === 'ar'
 
   // Handle authentication and redirection
   useEffect(() => {
@@ -20,7 +23,6 @@ export default function HomePage() {
         // Clear partial auth states
         if (!token || !userData) {
           clearAuthStorage();
-          router.replace(ROUTES.LOGIN);
           return;
         }
         
@@ -34,12 +36,10 @@ export default function HomePage() {
         } catch (error) {
           console.error('Invalid user data:', error);
           clearAuthStorage();
-          router.replace(ROUTES.LOGIN);
         }
       } catch (error) {
         console.error('Auth check failed:', error);
         clearAuthStorage();
-        router.replace(ROUTES.LOGIN);
       }
     };
     
@@ -47,12 +47,28 @@ export default function HomePage() {
   }, [router]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50">
-      <div className="text-center">
-        <TervinaLogo width={180} priority className="mx-auto mb-6" />
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
-        <p className="text-gray-600">{t("Redirecting to dashboard...")}</p>
-      </div>
-    </div>
+    <main dir={isAr ? 'rtl' : 'ltr'} className="min-h-screen flex flex-col md:flex-row">
+      <section className="order-2 md:order-1 flex-1 flex flex-col justify-center px-8 py-12 md:px-16 lg:px-24 bg-white text-center md:text-start">
+        <h1 className="text-3xl lg:text-5xl font-bold text-gray-900 leading-snug">
+          {isAr ? <>نظام إدارة<br />دار تيرفينا للتمريض</> : <>Tervina Nursing<br />Care Management</>}
+        </h1>
+        <p className="mt-4 text-base lg:text-xl text-gray-500">
+          {isAr ? 'رعاية أفضل لكل نزيل، ومتابعة أسهل لفريقك.' : 'Better care for every resident, easier follow-up for your team.'}
+        </p>
+        <div className="mt-8">
+          <Link
+            href={ROUTES.LOGIN}
+            className="inline-block rounded-xl bg-blue-600 px-10 py-3.5 text-lg font-medium text-white shadow-sm transition hover:bg-blue-700"
+          >
+            {isAr ? 'تسجيل الدخول' : 'Sign In'}
+          </Link>
+        </div>
+      </section>
+      <section className="order-1 md:order-2 flex-1 flex items-center justify-center bg-gradient-to-br from-blue-600 to-blue-700 px-6 py-10 md:py-0">
+        <div className="rounded-3xl bg-white p-8 md:p-10 shadow-2xl">
+          <TervinaLogo width={240} priority className="h-auto w-[180px] md:w-[240px]" />
+        </div>
+      </section>
+    </main>
   )
 }

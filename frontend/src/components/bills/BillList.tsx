@@ -9,6 +9,7 @@ import { Bill, BillCreate, BillUpdate, Patient } from '@/types/api';
 import { billingAPI, patientsAPI } from '@/lib/api';
 import BillForm from '@/components/forms/BillForm';
 import toast from 'react-hot-toast';
+import { t } from '@/lib/i18n/translate';
 
 interface BillListProps {
   bills?: Bill[];
@@ -111,12 +112,12 @@ export default function BillList({ bills: initialBills, onBillsChange }: BillLis
     <Card>
       <CardHeader>
         <div className="flex items-center justify-between">
-          <CardTitle>Bills</CardTitle>
+          <CardTitle>{t("Bills")}</CardTitle>
           <Button 
             className="flex items-center gap-2"
             onClick={openAddForm}
           >
-            <span>➕</span> Add Bill
+            <span>➕</span> {t("Add Bill")}
           </Button>
         </div>
 
@@ -126,7 +127,7 @@ export default function BillList({ bills: initialBills, onBillsChange }: BillLis
           <div className="flex items-center justify-center min-h-[400px]">
             <div className="text-center">
               <div className="loading-spinner w-12 h-12 mx-auto mb-4"></div>
-              <p className="text-gray-600">Loading bills...</p>
+              <p className="text-gray-600">{t("Loading bills...")}</p>
             </div>
           </div>
         ) : (
@@ -134,19 +135,19 @@ export default function BillList({ bills: initialBills, onBillsChange }: BillLis
             <table className="w-full">
               <thead>
                 <tr className="border-b border-gray-200">
-                  <th className="text-left py-3 px-4 font-medium text-gray-900">Patient</th>
-                  <th className="text-left py-3 px-4 font-medium text-gray-900">Amount</th>
-                  <th className="text-left py-3 px-4 font-medium text-gray-900">Date</th>
-                  <th className="text-left py-3 px-4 font-medium text-gray-900">Status</th>
-                  <th className="text-left py-3 px-4 font-medium text-gray-900">Description</th>
-                  <th className="text-left py-3 px-4 font-medium text-gray-900">Actions</th>
+                  <th className="text-start py-3 px-4 font-medium text-gray-900">{t("Patient")}</th>
+                  <th className="text-start py-3 px-4 font-medium text-gray-900">{t("Amount")}</th>
+                  <th className="text-start py-3 px-4 font-medium text-gray-900">{t("Date")}</th>
+                  <th className="text-start py-3 px-4 font-medium text-gray-900">{t("Status")}</th>
+                  <th className="text-start py-3 px-4 font-medium text-gray-900">{t("Description")}</th>
+                  <th className="text-start py-3 px-4 font-medium text-gray-900">{t("Actions")}</th>
                 </tr>
               </thead>
               <tbody>
                 {bills.length === 0 ? (
                   <tr>
                     <td colSpan={6} className="text-center py-8 text-gray-500">
-                      No bills found
+                      {t("No bills found")}
                     </td>
                   </tr>
                 ) : (
@@ -173,7 +174,7 @@ export default function BillList({ bills: initialBills, onBillsChange }: BillLis
                           bill.status === 'overdue' ? 'bg-orange-100 text-orange-800' :
                           'bg-yellow-100 text-yellow-800'
                         }`}>
-                          {bill.status}
+                          {t(bill.status)}
                         </span>
                       </td>
                       <td className="py-4 px-4">
@@ -186,14 +187,14 @@ export default function BillList({ bills: initialBills, onBillsChange }: BillLis
                             size="sm"
                             onClick={() => openEditForm(bill)}
                           >
-                            Edit
+                            {t("Edit")}
                           </Button>
                           <Button
                             variant="ghost"
                             size="sm"
                             onClick={() => handleDeleteBill(bill.id)}
                           >
-                            Delete
+                            {t("Delete")}
                           </Button>
                         </div>
                       </td>
@@ -210,7 +211,7 @@ export default function BillList({ bills: initialBills, onBillsChange }: BillLis
       <Dialog open={showAddForm} onOpenChange={setShowAddForm}>
         <DialogContent className="max-w-2xl">
           <DialogHeader>
-            <DialogTitle>Add New Bill</DialogTitle>
+            <DialogTitle>{t("Add New Bill")}</DialogTitle>
           </DialogHeader>
           <BillForm 
             patients={patients}
@@ -224,7 +225,7 @@ export default function BillList({ bills: initialBills, onBillsChange }: BillLis
       <Dialog open={showEditForm} onOpenChange={setShowEditForm}>
         <DialogContent className="max-w-2xl">
           <DialogHeader>
-            <DialogTitle>Edit Bill</DialogTitle>
+            <DialogTitle>{t("Edit Bill")}</DialogTitle>
           </DialogHeader>
           {editingBill && (
             <BillForm 

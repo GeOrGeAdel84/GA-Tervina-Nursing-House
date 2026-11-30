@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { LineChartCard } from '@/components/charts/LineChartCard';
 import { Button } from '@/components/ui/button';
+import { t } from '@/lib/i18n/translate';
 
 interface AnalyticsData {
   overview: {
@@ -77,7 +78,7 @@ export default function AnalyticsPage() {
       <div className="flex items-center justify-center h-64">
         <div className="text-center">
           <div className="loading-spinner mx-auto mb-4" />
-          <p className="text-muted-foreground">Loading analytics…</p>
+          <p className="text-muted-foreground">{t("Loading analytics…")}</p>
         </div>
       </div>
     );
@@ -87,22 +88,22 @@ export default function AnalyticsPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-[28px] leading-tight font-semibold tracking-tight">Analytics</h1>
-          <p className="text-sm text-muted-foreground">Performance overview and trends</p>
+          <h1 className="text-[28px] leading-tight font-semibold tracking-tight">{t("Analytics")}</h1>
+          <p className="text-sm text-muted-foreground">{t("Performance overview and trends")}</p>
         </div>
         <div className="flex gap-2">
-          <Button variant="outline">Export</Button>
-          <Button variant="ghost" onClick={fetchAnalyticsData}>Refresh</Button>
+          <Button variant="outline">{t("Export")}</Button>
+          <Button variant="ghost" onClick={fetchAnalyticsData}>{t("Refresh")}</Button>
         </div>
       </div>
 
       {/* KPI Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {[
-          { label: 'Total Patients', value: analyticsData?.overview.total_patients ?? 0 },
-          { label: 'Active Doctors', value: analyticsData?.overview.total_doctors ?? 0 },
-          { label: "Today's Appointments", value: analyticsData?.today.appointments ?? 0 },
-          { label: 'Monthly Revenue', value: `$${(analyticsData?.monthly.revenue ?? 0).toLocaleString()}` },
+          { label: t('Total Patients'), value: analyticsData?.overview.total_patients ?? 0 },
+          { label: t('Active Doctors'), value: analyticsData?.overview.total_doctors ?? 0 },
+          { label: t("Today's Appointments"), value: analyticsData?.today.appointments ?? 0 },
+          { label: t("Monthly Revenue"), value: `$${(analyticsData?.monthly.revenue ?? 0).toLocaleString()}` },
         ].map((kpi, i) => (
           <div key={kpi.label} className="card p-5">
             <p className="text-xs text-muted-foreground mb-1">{kpi.label}</p>
@@ -114,16 +115,16 @@ export default function AnalyticsPage() {
       {/* Charts */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <LineChartCard
-          title="Appointments"
-          description="Monthly volume"
+          title={t("Appointments")}
+          description={t("Monthly volume")}
           data={lineData}
-          series={[{ key: 'appointments', color: '#0A84FF', name: 'Appointments' }]}
+          series={[{ key: 'appointments', color: '#0A84FF', name: t('Appointments') }]}
         />
         <LineChartCard
-          title="Revenue"
-          description="Monthly revenue"
+          title={t("Revenue")}
+          description={t("Monthly revenue")}
           data={lineData}
-          series={[{ key: 'revenue', color: '#34C759', name: 'Revenue' }]}
+          series={[{ key: 'revenue', color: '#34C759', name: t('Revenue') }]}
         />
       </div>
     </div>

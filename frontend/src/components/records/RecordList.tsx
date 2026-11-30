@@ -1,17 +1,18 @@
 "use client";
 
 import { MedicalRecord } from '@/types/api';
+import { t } from '@/lib/i18n/translate';
 
 export default function RecordList({ records }: { records: MedicalRecord[] }) {
   return (
     <table>
       <thead>
         <tr>
-          <th>Patient ID</th>
-          <th>Doctor ID</th>
-          <th>Diagnosis</th>
-          <th>Prescription Notes</th>
-          <th>Visit Date</th>
+          <th>{t("Patient ID")}</th>
+          <th>{t("Doctor ID")}</th>
+          <th>{t("Diagnosis")}</th>
+          <th>{t("Prescription Notes")}</th>
+          <th>{t("Visit Date")}</th>
         </tr>
       </thead>
       <tbody>

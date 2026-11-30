@@ -11,6 +11,7 @@ import { LoadingSpinner } from '@/components/ui/loading-spinner';
 import { patientsAPI, analyticsAPI } from '@/lib/api';
 import { Patient } from '@/types/api';
 import { cn } from '@/lib/utils';
+import { t } from '@/lib/i18n/translate';
 
 export default function PatientsPage() {
   const [patients, setPatients] = useState<Patient[]>([]);
@@ -143,7 +144,7 @@ export default function PatientsPage() {
       <div className="flex items-center justify-center h-64">
         <div className="text-center space-y-4">
           <LoadingSpinner size="lg" />
-          <p className="text-gray-600 font-medium">Loading patients...</p>
+          <p className="text-gray-600 font-medium">{t("Loading patients...")}</p>
         </div>
       </div>
     );
@@ -153,9 +154,9 @@ export default function PatientsPage() {
     <div className="space-y-8 p-6">
       {/* Header */}
       <div className="space-y-2">
-        <h1 className="text-4xl font-bold text-gray-900 tracking-tight">Patients</h1>
+        <h1 className="text-4xl font-bold text-gray-900 tracking-tight">{t("Patients")}</h1>
         <p className="text-lg text-gray-600">
-          Manage patient records and view comprehensive healthcare data.
+          {t("Manage patient records and view comprehensive healthcare data.")}
         </p>
       </div>
 
@@ -164,7 +165,7 @@ export default function PatientsPage() {
         {stats.map((stat, index) => (
           <AnimatedStatsCard
             key={index}
-            title={stat.title}
+            title={t(stat.title)}
             value={stat.value}
             change={stat.change}
             changeType={stat.changeType}
@@ -179,14 +180,14 @@ export default function PatientsPage() {
       {analyticsData && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           <AnimatedPieChart
-            title="Gender Distribution"
-            description="Patient distribution by gender"
+            title={t("Gender Distribution")}
+            description={t("Patient distribution by gender")}
             data={analyticsData.genderDistribution}
             height={300}
           />
           <AnimatedBarChart
-            title="Age Group Distribution"
-            description="Patient distribution by age groups"
+            title={t("Age Group Distribution")}
+            description={t("Patient distribution by age groups")}
             data={analyticsData.ageGroupDistribution}
             height={300}
           />
@@ -196,16 +197,16 @@ export default function PatientsPage() {
       {/* Search and Filters */}
       <Card className="animate-fade-in">
         <CardHeader>
-          <CardTitle className="text-xl font-semibold text-gray-900">Patient Management</CardTitle>
+          <CardTitle className="text-xl font-semibold text-gray-900">{t("Patient Management")}</CardTitle>
           <CardDescription className="text-gray-600">
-            Search, filter, and manage patient records
+            {t("Search, filter, and manage patient records")}
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="flex flex-col md:flex-row gap-4">
             <div className="flex-1">
               <Input
-                placeholder="Search patients by name, email, or phone..."
+                placeholder={t("Search patients by name, email, or phone...")}
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 className="w-full"
@@ -217,19 +218,19 @@ export default function PatientsPage() {
                 onChange={(e) => setStatusFilter(e.target.value)}
                 className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
               >
-                <option value="all">All Status</option>
-                <option value="active">Active</option>
-                <option value="inactive">Inactive</option>
-                <option value="pending">Pending</option>
+                <option value="all">{t("All Status")}</option>
+                <option value="active">{t("Active")}</option>
+                <option value="inactive">{t("Inactive")}</option>
+                <option value="pending">{t("Pending")}</option>
               </select>
               <Button 
                 onClick={() => setShowAddModal(true)}
                 className="bg-blue-600 hover:bg-blue-700 text-white"
               >
-                <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-4 h-4 me-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
                 </svg>
-                Add Patient
+                {t("Add Patient")}
               </Button>
             </div>
           </div>
@@ -239,7 +240,7 @@ export default function PatientsPage() {
       {/* Patients Table */}
       <Card className="animate-fade-in">
         <CardHeader>
-          <CardTitle className="text-xl font-semibold text-gray-900">Patient Records</CardTitle>
+          <CardTitle className="text-xl font-semibold text-gray-900">{t("Patient Records")}</CardTitle>
           <CardDescription className="text-gray-600">
             {filteredPatients.length} patients found
           </CardDescription>
@@ -249,14 +250,14 @@ export default function PatientsPage() {
             <table className="w-full">
               <thead>
                 <tr className="border-b border-gray-200">
-                  <th className="text-left py-4 px-6 font-semibold text-gray-900">Patient</th>
-                  <th className="text-left py-4 px-6 font-semibold text-gray-900">Contact</th>
-                  <th className="text-left py-4 px-6 font-semibold text-gray-900">Age/Gender</th>
-                  <th className="text-left py-4 px-6 font-semibold text-gray-900">Blood Type</th>
-                  <th className="text-left py-4 px-6 font-semibold text-gray-900">Status</th>
-                  <th className="text-left py-4 px-6 font-semibold text-gray-900">Last Visit</th>
-                  <th className="text-left py-4 px-6 font-semibold text-gray-900">Next Appointment</th>
-                  <th className="text-left py-4 px-6 font-semibold text-gray-900">Actions</th>
+                  <th className="text-start py-4 px-6 font-semibold text-gray-900">{t("Patient")}</th>
+                  <th className="text-start py-4 px-6 font-semibold text-gray-900">{t("Contact")}</th>
+                  <th className="text-start py-4 px-6 font-semibold text-gray-900">{t("Age/Gender")}</th>
+                  <th className="text-start py-4 px-6 font-semibold text-gray-900">{t("Blood Type")}</th>
+                  <th className="text-start py-4 px-6 font-semibold text-gray-900">{t("Status")}</th>
+                  <th className="text-start py-4 px-6 font-semibold text-gray-900">{t("Last Visit")}</th>
+                  <th className="text-start py-4 px-6 font-semibold text-gray-900">{t("Next Appointment")}</th>
+                  <th className="text-start py-4 px-6 font-semibold text-gray-900">{t("Actions")}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-200">
@@ -275,7 +276,7 @@ export default function PatientsPage() {
                     <td className="py-4 px-6">
                       <div>
                         <div className="text-sm text-gray-900">{patient.email}</div>
-                        <div className="text-sm text-gray-500">{patient.phone}</div>
+                        <div className="text-sm text-gray-500" dir="ltr">{patient.phone}</div>
                       </div>
                     </td>
                     <td className="py-4 px-6">
@@ -293,14 +294,14 @@ export default function PatientsPage() {
                         "inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium",
                         getStatusColor(patient.status)
                       )}>
-                        {patient.status}
+                        {t(patient.status)}
                       </span>
                     </td>
                     <td className="py-4 px-6 text-sm text-gray-900">
                       {formatDate(patient.lastVisit)}
                     </td>
                     <td className="py-4 px-6 text-sm text-gray-900">
-                      {patient.nextAppointment ? formatDate(patient.nextAppointment) : 'None'}
+                      {patient.nextAppointment ? formatDate(patient.nextAppointment) : t('None')}
                     </td>
                     <td className="py-4 px-6">
                       <div className="flex space-x-2">

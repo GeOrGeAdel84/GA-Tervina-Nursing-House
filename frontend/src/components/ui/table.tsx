@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import { cn } from '@/lib/utils';
 import { Button } from './button';
+import { t } from '@/lib/i18n/translate';
 
 export type Column<T> = {
   key: keyof T | string;
@@ -164,7 +165,7 @@ export function DataTable<T>({
 
       <div className="flex items-center justify-between gap-3 py-3">
         <div className="flex items-center gap-2 text-sm">
-          <span>Rows per page</span>
+          <span>{t("Rows per page")}</span>
           <select className="input" value={pageSize} onChange={(e) => { setPageSize(Number(e.target.value)); setPage(1); }}>
             {pageSizeOptions.map((n) => (
               <option key={n} value={n}>{n}</option>

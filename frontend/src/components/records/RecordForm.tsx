@@ -4,6 +4,7 @@ import { useState } from "react";
 import { recordsAPI } from "@/lib/api";
 import { Card } from "@/components/ui/card";
 import { Patient, Doctor } from '@/types/api';
+import { t } from '@/lib/i18n/translate';
 
 export default function RecordForm({ onRecordAdded, patients = [], doctors = [], currentUserId = 1 }: { onRecordAdded?: () => void; patients?: Patient[]; doctors?: Doctor[]; currentUserId?: number }) {
   const [form, setForm] = useState({
@@ -37,35 +38,35 @@ export default function RecordForm({ onRecordAdded, patients = [], doctors = [],
     <Card className="max-w-lg mb-8">
       <form onSubmit={handleSubmit} className="flex flex-col gap-6">
         <div className="flex flex-col gap-2">
-          <label className="font-bold text-emerald-700 text-lg">Patient</label>
+          <label className="font-bold text-emerald-700 text-lg">{t("Patient")}</label>
           <select
             name="patient_id"
             value={form.patient_id}
             onChange={handleChange}
             required
           >
-            <option value={0}>Select Patient</option>
+            <option value={0}>{t("Select Patient")}</option>
             {patients.map((p) => (
               <option key={p.id} value={p.id}>{`${p.first_name} ${p.last_name}`}</option>
             ))}
           </select>
         </div>
         <div className="flex flex-col gap-2">
-          <label className="font-bold text-emerald-700 text-lg">Doctor</label>
+          <label className="font-bold text-emerald-700 text-lg">{t("Doctor")}</label>
           <select
             name="doctor_id"
             value={form.doctor_id}
             onChange={handleChange}
             required
           >
-            <option value={0}>Select Doctor</option>
+            <option value={0}>{t("Select Doctor")}</option>
             {doctors.map((d) => (
               <option key={d.id} value={d.id}>{`${d.first_name} ${d.last_name}`}</option>
             ))}
           </select>
         </div>
         <div className="flex flex-col gap-2">
-          <label className="font-bold text-emerald-700 text-lg">Visit Date</label>
+          <label className="font-bold text-emerald-700 text-lg">{t("Visit Date")}</label>
           <input
             name="visit_date"
             type="date"
@@ -75,54 +76,54 @@ export default function RecordForm({ onRecordAdded, patients = [], doctors = [],
           />
         </div>
         <div className="flex flex-col gap-2">
-          <label className="font-bold text-emerald-700 text-lg">Chief Complaint</label>
+          <label className="font-bold text-emerald-700 text-lg">{t("Chief Complaint")}</label>
           <input
             name="chief_complaint"
             value={form.chief_complaint}
             onChange={handleChange}
             required
-            placeholder="e.g. Headache"
+            placeholder={t("e.g. Headache")}
           />
         </div>
         <div className="flex flex-col gap-2">
-          <label className="font-bold text-emerald-700 text-lg">Diagnosis</label>
+          <label className="font-bold text-emerald-700 text-lg">{t("Diagnosis")}</label>
           <input
             name="diagnosis"
             value={form.diagnosis}
             onChange={handleChange}
             required
-            placeholder="e.g. Migraine"
+            placeholder={t("e.g. Migraine")}
           />
         </div>
         <div className="flex flex-col gap-2">
-          <label className="font-bold text-emerald-700 text-lg">Treatment Plan</label>
+          <label className="font-bold text-emerald-700 text-lg">{t("Treatment Plan")}</label>
           <input
             name="treatment_plan"
             value={form.treatment_plan}
             onChange={handleChange}
-            placeholder="e.g. Rest, hydration, medication"
+            placeholder={t("e.g. Rest, hydration, medication")}
           />
         </div>
         <div className="flex flex-col gap-2">
-          <label className="font-bold text-emerald-700 text-lg">Prescription Notes</label>
+          <label className="font-bold text-emerald-700 text-lg">{t("Prescription Notes")}</label>
           <input
             name="prescription_notes"
             value={form.prescription_notes}
             onChange={handleChange}
-            placeholder="e.g. Paracetamol 500mg"
+            placeholder={t("e.g. Paracetamol 500mg")}
           />
         </div>
         <div className="flex flex-col gap-2">
-          <label className="font-bold text-emerald-700 text-lg">Notes</label>
+          <label className="font-bold text-emerald-700 text-lg">{t("Notes")}</label>
           <input
             name="notes"
             value={form.notes}
             onChange={handleChange}
-            placeholder="e.g. Follow up in 2 weeks"
+            placeholder={t("e.g. Follow up in 2 weeks")}
           />
         </div>
         <button type="submit" className="mt-4 w-full flex items-center justify-center gap-2 text-lg">
-          <span>➕</span> Add Medical Record
+          <span>➕</span> {t("Add Medical Record")}
         </button>
       </form>
     </Card>

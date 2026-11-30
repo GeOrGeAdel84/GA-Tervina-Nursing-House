@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Doctor, DoctorCreate, DoctorUpdate } from '@/types/api';
+import { t } from '@/lib/i18n/translate';
 
 interface DoctorFormProps {
   onDoctorAdded: (data: DoctorCreate | DoctorUpdate) => Promise<void>;
@@ -125,24 +126,24 @@ export default function DoctorForm({ onDoctorAdded, onCancel, doctor }: DoctorFo
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="flex flex-col gap-1">
-            <label className="text-sm font-semibold text-gray-700">First Name</label>
+            <label className="text-sm font-semibold text-gray-700">{t("First Name")}</label>
             <input
               name="first_name"
               value={form.first_name}
               onChange={handleChange}
               required
-              placeholder="e.g. John"
+              placeholder={t("e.g. John")}
               className="p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
             />
           </div>
           <div className="flex flex-col gap-1">
-            <label className="text-sm font-semibold text-gray-700">Last Name</label>
+            <label className="text-sm font-semibold text-gray-700">{t("Last Name")}</label>
             <input
               name="last_name"
               value={form.last_name}
               onChange={handleChange}
               required
-              placeholder="e.g. Doe"
+              placeholder={t("e.g. Doe")}
               className="p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
             />
           </div>
@@ -150,44 +151,44 @@ export default function DoctorForm({ onDoctorAdded, onCancel, doctor }: DoctorFo
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="flex flex-col gap-1">
-            <label className="text-sm font-semibold text-gray-700">Specialization</label>
+            <label className="text-sm font-semibold text-gray-700">{t("Specialization")}</label>
             <input
               name="specialization"
               value={form.specialization}
               onChange={handleChange}
               required
-              placeholder="e.g. Cardiology"
+              placeholder={t("e.g. Cardiology")}
               className="p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
             />
           </div>
           <div className="flex flex-col gap-1">
-            <label className="text-sm font-semibold text-gray-700">Qualification</label>
+            <label className="text-sm font-semibold text-gray-700">{t("Qualification")}</label>
             <input
               name="qualification"
               value={form.qualification}
               onChange={handleChange}
               required
-              placeholder="e.g. MD"
+              placeholder={t("e.g. MD")}
               className="p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
             />
           </div>
         </div>
 
         <div className="flex flex-col gap-1">
-          <label className="text-sm font-semibold text-gray-700">License Number</label>
+          <label className="text-sm font-semibold text-gray-700">{t("License Number")}</label>
           <input
             name="license_number"
             value={form.license_number}
             onChange={handleChange}
             required
-            placeholder="e.g. MD123456"
+            placeholder={t("e.g. MD123456")}
             className="p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
           />
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="flex flex-col gap-1">
-            <label className="text-sm font-semibold text-gray-700">Phone</label>
+            <label className="text-sm font-semibold text-gray-700">{t("Phone")}</label>
             <input
               name="phone"
               value={form.phone}
@@ -198,34 +199,34 @@ export default function DoctorForm({ onDoctorAdded, onCancel, doctor }: DoctorFo
             />
           </div>
           <div className="flex flex-col gap-1">
-            <label className="text-sm font-semibold text-gray-700">Email</label>
+            <label className="text-sm font-semibold text-gray-700">{t("Email")}</label>
             <input
               name="email"
               type="email"
               value={form.email}
               onChange={handleChange}
               required
-              placeholder="e.g. john@example.com"
+              placeholder={t("e.g. john@example.com")}
               className="p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
             />
           </div>
         </div>
 
         <div className="flex flex-col gap-1">
-          <label className="text-sm font-semibold text-gray-700">Address</label>
+          <label className="text-sm font-semibold text-gray-700">{t("Address")}</label>
           <input
             name="address"
             value={form.address}
             onChange={handleChange}
             required
-            placeholder="e.g. 123 Medical Center Dr"
+            placeholder={t("e.g. 123 Medical Center Dr")}
             className="p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
           />
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="flex flex-col gap-1">
-            <label className="text-sm font-semibold text-gray-700">Consultation Fee</label>
+            <label className="text-sm font-semibold text-gray-700">{t("Consultation Fee")}</label>
             <input
               name="consultation_fee"
               type="number"
@@ -238,7 +239,7 @@ export default function DoctorForm({ onDoctorAdded, onCancel, doctor }: DoctorFo
             />
           </div>
           <div className="flex flex-col gap-1">
-            <label className="text-sm font-semibold text-gray-700">Status</label>
+            <label className="text-sm font-semibold text-gray-700">{t("Status")}</label>
             <select
               name="is_active"
               value={form.is_active ? "true" : "false"}
@@ -246,8 +247,8 @@ export default function DoctorForm({ onDoctorAdded, onCancel, doctor }: DoctorFo
               required
               className="p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
             >
-              <option value="true">Active</option>
-              <option value="false">Inactive</option>
+              <option value="true">{t("Active")}</option>
+              <option value="false">{t("Inactive")}</option>
             </select>
           </div>
         </div>
@@ -260,14 +261,14 @@ export default function DoctorForm({ onDoctorAdded, onCancel, doctor }: DoctorFo
             disabled={loading}
             className="px-6 py-2"
           >
-            Cancel
+            {t("Cancel")}
           </Button>
           <Button
             type="submit"
             disabled={loading}
             className="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white"
           >
-            {loading ? 'Saving...' : doctor ? 'Update Doctor' : 'Add Doctor'}
+            {t(loading ? 'Saving...' : doctor ? 'Update Doctor' : 'Add Doctor')}
           </Button>
         </div>
       </form>

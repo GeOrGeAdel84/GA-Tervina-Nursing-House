@@ -9,6 +9,7 @@ import { Appointment, AppointmentCreate, AppointmentUpdate, Patient, Doctor } fr
 import { appointmentsAPI, patientsAPI, doctorsAPI } from '@/lib/api';
 import AppointmentForm from '@/components/forms/AppointmentForm';
 import toast from 'react-hot-toast';
+import { t } from '@/lib/i18n/translate';
 
 interface AppointmentListProps {
   appointments?: Appointment[];
@@ -114,12 +115,12 @@ export default function AppointmentList({ appointments: initialAppointments, onA
     <Card>
       <CardHeader>
         <div className="flex items-center justify-between">
-          <CardTitle>Appointments</CardTitle>
+          <CardTitle>{t("Appointments")}</CardTitle>
           <Button 
             className="flex items-center gap-2"
             onClick={openAddForm}
           >
-            <span>➕</span> Add Appointment
+            <span>➕</span> {t("Add Appointment")}
           </Button>
         </div>
 
@@ -129,7 +130,7 @@ export default function AppointmentList({ appointments: initialAppointments, onA
           <div className="flex items-center justify-center min-h-[400px]">
             <div className="text-center">
               <div className="loading-spinner w-12 h-12 mx-auto mb-4"></div>
-              <p className="text-gray-600">Loading appointments...</p>
+              <p className="text-gray-600">{t("Loading appointments...")}</p>
             </div>
           </div>
         ) : (
@@ -137,20 +138,20 @@ export default function AppointmentList({ appointments: initialAppointments, onA
             <table className="w-full">
               <thead>
                 <tr className="border-b border-gray-200">
-                  <th className="text-left py-3 px-4 font-medium text-gray-900">Patient</th>
-                  <th className="text-left py-3 px-4 font-medium text-gray-900">Doctor</th>
-                  <th className="text-left py-3 px-4 font-medium text-gray-900">Date & Time</th>
-                  <th className="text-left py-3 px-4 font-medium text-gray-900">Duration</th>
-                  <th className="text-left py-3 px-4 font-medium text-gray-900">Reason</th>
-                  <th className="text-left py-3 px-4 font-medium text-gray-900">Status</th>
-                  <th className="text-left py-3 px-4 font-medium text-gray-900">Actions</th>
+                  <th className="text-start py-3 px-4 font-medium text-gray-900">{t("Patient")}</th>
+                  <th className="text-start py-3 px-4 font-medium text-gray-900">{t("Doctor")}</th>
+                  <th className="text-start py-3 px-4 font-medium text-gray-900">{t("Date & Time")}</th>
+                  <th className="text-start py-3 px-4 font-medium text-gray-900">{t("Duration")}</th>
+                  <th className="text-start py-3 px-4 font-medium text-gray-900">{t("Reason")}</th>
+                  <th className="text-start py-3 px-4 font-medium text-gray-900">{t("Status")}</th>
+                  <th className="text-start py-3 px-4 font-medium text-gray-900">{t("Actions")}</th>
                 </tr>
               </thead>
               <tbody>
                 {appointments.length === 0 ? (
                   <tr>
                     <td colSpan={7} className="text-center py-8 text-gray-500">
-                      No appointments found
+                      {t("No appointments found")}
                     </td>
                   </tr>
                 ) : (
@@ -177,7 +178,7 @@ export default function AppointmentList({ appointments: initialAppointments, onA
                         </div>
                       </td>
                       <td className="py-4 px-4">
-                        <span className="text-sm text-gray-900">{appointment.duration} min</span>
+                        <span className="text-sm text-gray-900">{appointment.duration} {t("min")}</span>
                       </td>
                       <td className="py-4 px-4">
                         <span className="text-sm text-gray-900">{appointment.type}</span>
@@ -189,7 +190,7 @@ export default function AppointmentList({ appointments: initialAppointments, onA
                           appointment.status === 'in_progress' ? 'bg-blue-100 text-blue-800' :
                           'bg-yellow-100 text-yellow-800'
                         }`}>
-                          {appointment.status}
+                          {t(appointment.status)}
                         </span>
                       </td>
                       <td className="py-4 px-4">
@@ -199,14 +200,14 @@ export default function AppointmentList({ appointments: initialAppointments, onA
                             size="sm"
                             onClick={() => openEditForm(appointment)}
                           >
-                            Edit
+                            {t("Edit")}
                           </Button>
                           <Button
                             variant="ghost"
                             size="sm"
                             onClick={() => handleDeleteAppointment(appointment.id)}
                           >
-                            Delete
+                            {t("Delete")}
                           </Button>
                         </div>
                       </td>
@@ -223,7 +224,7 @@ export default function AppointmentList({ appointments: initialAppointments, onA
       <Dialog open={showAddForm} onOpenChange={setShowAddForm}>
         <DialogContent className="max-w-2xl">
           <DialogHeader>
-            <DialogTitle>Add New Appointment</DialogTitle>
+            <DialogTitle>{t("Add New Appointment")}</DialogTitle>
           </DialogHeader>
           <AppointmentForm 
             patients={patients}
@@ -238,7 +239,7 @@ export default function AppointmentList({ appointments: initialAppointments, onA
       <Dialog open={showEditForm} onOpenChange={setShowEditForm}>
         <DialogContent className="max-w-2xl">
           <DialogHeader>
-            <DialogTitle>Edit Appointment</DialogTitle>
+            <DialogTitle>{t("Edit Appointment")}</DialogTitle>
           </DialogHeader>
           {editingAppointment && (
             <AppointmentForm 

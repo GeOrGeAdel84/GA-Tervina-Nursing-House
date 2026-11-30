@@ -7,6 +7,7 @@ import { useAuth } from '@/hooks/use-auth';
 import { ROUTES } from '@/lib/constants';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import { t } from '@/lib/i18n/translate';
 
 const NAV = [
   { 
@@ -112,13 +113,13 @@ export function Sidebar() {
               <span className="text-white font-bold text-lg">V</span>
             </div>
             <div className="flex-1 min-w-0">
-              <h1 className="text-xl font-bold text-gray-900 truncate">GA Tervina Nursing</h1>
-              <p className="text-xs text-gray-500 truncate">Healthcare Management</p>
+              <h1 className="text-xl font-bold text-gray-900 truncate">{t("GA Tervina Nursing")}</h1>
+              <p className="text-xs text-gray-500 truncate">{t("Healthcare Management")}</p>
             </div>
           </div>
         )}
         <Button 
-          aria-label="Toggle sidebar" 
+          aria-label={t("Toggle sidebar")}
           variant="ghost" 
           size="sm" 
           className="px-2 hover:bg-gray-100 rounded-lg transition-colors" 
@@ -137,7 +138,7 @@ export function Sidebar() {
             "text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3",
             collapsed ? "text-center" : "px-3"
           )}>
-            {collapsed ? "Menu" : "Main Navigation"}
+            {collapsed ? t("Menu") : t("Main Navigation")}
           </h2>
         </div>
         
@@ -161,7 +162,7 @@ export function Sidebar() {
                 {item.icon}
               </div>
               {!collapsed && (
-                <span className="truncate font-medium">{item.label}</span>
+                <span className="truncate font-medium">{t(item.label)}</span>
               )}
             </Link>
           );
@@ -189,10 +190,10 @@ export function Sidebar() {
             className="w-full h-10 font-medium text-gray-700 border-gray-300 hover:bg-gray-50 hover:border-gray-400" 
             onClick={logout}
           >
-            <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="w-4 h-4 me-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
             </svg>
-            Sign out
+            {t("Sign out")}
           </Button>
         )}
         
@@ -203,7 +204,7 @@ export function Sidebar() {
               size="sm" 
               className="w-10 h-10 p-0 text-gray-600 hover:bg-gray-100 rounded-lg" 
               onClick={logout}
-              title="Sign out"
+              title={t("Sign out")}
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />

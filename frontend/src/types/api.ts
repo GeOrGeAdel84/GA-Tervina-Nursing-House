@@ -24,6 +24,8 @@ export interface User {
 export interface Patient {
   id: string;
   name: string;
+  first_name?: string;
+  last_name?: string;
   email: string;
   phone: string;
   age: number;
@@ -45,6 +47,8 @@ export interface Patient {
 export interface Doctor {
   id: string;
   name: string;
+  first_name?: string;
+  last_name?: string;
   email: string;
   phone: string;
   specialization: string;

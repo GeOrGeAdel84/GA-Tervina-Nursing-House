@@ -11,6 +11,7 @@ import { AnimatedPieChart } from '@/components/charts/AnimatedPieChart';
 import { dashboardAPI, analyticsAPI } from '@/lib/api';
 import { DashboardStats } from '@/types/api';
 import { cn } from '@/lib/utils';
+import { t } from '@/lib/i18n/translate';
 
 export default function DashboardPage() {
   const [stats, setStats] = useState<DashboardStats | null>(null);
@@ -60,7 +61,7 @@ export default function DashboardPage() {
       <div className="flex items-center justify-center h-64">
         <div className="text-center space-y-4">
           <LoadingSpinner size="lg" />
-          <p className="text-gray-600 font-medium">Loading dashboard...</p>
+          <p className="text-gray-600 font-medium">{t("Loading dashboard...")}</p>
         </div>
       </div>
     );
@@ -76,11 +77,11 @@ export default function DashboardPage() {
             </svg>
           </div>
           <div>
-            <h3 className="text-lg font-semibold text-gray-900">Error Loading Dashboard</h3>
+            <h3 className="text-lg font-semibold text-gray-900">{t("Error Loading Dashboard")}</h3>
             <p className="text-gray-600">{error}</p>
           </div>
           <Button onClick={() => window.location.reload()}>
-            Try Again
+            {t("Try Again")}
           </Button>
         </div>
       </div>
@@ -147,9 +148,9 @@ export default function DashboardPage() {
     <div className="space-y-8 p-6">
       {/* Header Section */}
       <div className="space-y-2">
-        <h1 className="text-4xl font-bold text-gray-900 tracking-tight">Dashboard</h1>
+        <h1 className="text-4xl font-bold text-gray-900 tracking-tight">{t("Dashboard")}</h1>
         <p className="text-lg text-gray-600">
-          Welcome to GA Tervina Nursing. Here's an overview of your healthcare system.
+          {t("Welcome to GA Tervina Nursing. Here's an overview of your healthcare system.")}
         </p>
       </div>
 
@@ -158,13 +159,13 @@ export default function DashboardPage() {
         {statCards.map((card, index) => (
           <AnimatedStatsCard
             key={index}
-            title={card.title}
+            title={t(card.title)}
             value={card.value}
             change={card.change}
             changeType={card.changeType}
             icon={card.icon}
             color={card.color}
-            description={card.description}
+            description={t(card.description)}
             formatValue={card.formatValue}
             delay={index * 100}
           />
@@ -176,14 +177,14 @@ export default function DashboardPage() {
         <>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             <AnimatedLineChart
-              title="Patient Growth"
-              description="Monthly patient registration trends"
+              title={t("Patient Growth")}
+              description={t("Monthly patient registration trends")}
               data={analyticsData.patientGrowth}
               height={300}
             />
             <AnimatedLineChart
-              title="Revenue Trends"
-              description="Monthly revenue performance"
+              title={t("Revenue Trends")}
+              description={t("Monthly revenue performance")}
               data={analyticsData.revenueTrends}
               height={300}
             />
@@ -192,20 +193,20 @@ export default function DashboardPage() {
           {/* Additional Charts */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             <AnimatedPieChart
-              title="Department Distribution"
-              description="Patient distribution by department"
+              title={t("Department Distribution")}
+              description={t("Patient distribution by department")}
               data={analyticsData.departmentDistribution}
               height={250}
             />
             <AnimatedPieChart
-              title="Gender Distribution"
-              description="Patient distribution by gender"
+              title={t("Gender Distribution")}
+              description={t("Patient distribution by gender")}
               data={analyticsData.genderDistribution}
               height={250}
             />
             <AnimatedBarChart
-              title="Age Group Distribution"
-              description="Patient distribution by age groups"
+              title={t("Age Group Distribution")}
+              description={t("Patient distribution by age groups")}
               data={analyticsData.ageGroupDistribution}
               height={250}
             />
@@ -218,9 +219,9 @@ export default function DashboardPage() {
         {/* Quick Actions Card */}
         <Card className="animate-fade-in">
           <CardHeader>
-            <CardTitle className="text-xl font-semibold text-gray-900">Quick Actions</CardTitle>
+            <CardTitle className="text-xl font-semibold text-gray-900">{t("Quick Actions")}</CardTitle>
             <CardDescription className="text-gray-600">
-              Common tasks and shortcuts for daily operations
+              {t("Common tasks and shortcuts for daily operations")}
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -229,25 +230,25 @@ export default function DashboardPage() {
                 <svg className="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
                 </svg>
-                <span className="text-sm font-medium">New Patient</span>
+                <span className="text-sm font-medium">{t("New Patient")}</span>
               </Button>
               <Button variant="outline" className="h-16 flex-col gap-2 hover:bg-green-50 hover:border-green-200 transition-all">
                 <svg className="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                 </svg>
-                <span className="text-sm font-medium">Schedule</span>
+                <span className="text-sm font-medium">{t("Schedule")}</span>
               </Button>
               <Button variant="outline" className="h-16 flex-col gap-2 hover:bg-purple-50 hover:border-purple-200 transition-all">
                 <svg className="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1" />
                 </svg>
-                <span className="text-sm font-medium">Create Bill</span>
+                <span className="text-sm font-medium">{t("Create Bill")}</span>
               </Button>
               <Button variant="outline" className="h-16 flex-col gap-2 hover:bg-orange-50 hover:border-orange-200 transition-all">
                 <svg className="w-6 h-6 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                 </svg>
-                <span className="text-sm font-medium">View Records</span>
+                <span className="text-sm font-medium">{t("View Records")}</span>
               </Button>
             </div>
           </CardContent>
@@ -256,9 +257,9 @@ export default function DashboardPage() {
         {/* Recent Activity */}
         <Card className="animate-fade-in">
           <CardHeader>
-            <CardTitle className="text-xl font-semibold text-gray-900">Recent Activity</CardTitle>
+            <CardTitle className="text-xl font-semibold text-gray-900">{t("Recent Activity")}</CardTitle>
             <CardDescription className="text-gray-600">
-              Latest updates and notifications
+              {t("Latest updates and notifications")}
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -266,29 +267,29 @@ export default function DashboardPage() {
               <div className="flex items-center space-x-4 p-3 bg-green-50 rounded-xl">
                 <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
                 <div className="flex-1">
-                  <p className="text-sm font-semibold text-gray-900">New patient registered</p>
-                  <p className="text-xs text-gray-500">Sarah Johnson - 2 minutes ago</p>
+                  <p className="text-sm font-semibold text-gray-900">{t("New patient registered")}</p>
+                  <p className="text-xs text-gray-500">{t("Sarah Johnson - 2 minutes ago")}</p>
                 </div>
               </div>
               <div className="flex items-center space-x-4 p-3 bg-blue-50 rounded-xl">
                 <div className="w-3 h-3 bg-blue-500 rounded-full animate-pulse"></div>
                 <div className="flex-1">
-                  <p className="text-sm font-semibold text-gray-900">Appointment scheduled</p>
-                  <p className="text-xs text-gray-500">Dr. Smith - 15 minutes ago</p>
+                  <p className="text-sm font-semibold text-gray-900">{t("Appointment scheduled")}</p>
+                  <p className="text-xs text-gray-500">{t("Dr. Smith - 15 minutes ago")}</p>
                 </div>
               </div>
               <div className="flex items-center space-x-4 p-3 bg-orange-50 rounded-xl">
                 <div className="w-3 h-3 bg-orange-500 rounded-full animate-pulse"></div>
                 <div className="flex-1">
-                  <p className="text-sm font-semibold text-gray-900">Payment received</p>
-                  <p className="text-xs text-gray-500">$1,250.00 - 1 hour ago</p>
+                  <p className="text-sm font-semibold text-gray-900">{t("Payment received")}</p>
+                  <p className="text-xs text-gray-500">{t("$1,250.00 - 1 hour ago")}</p>
                 </div>
               </div>
               <div className="flex items-center space-x-4 p-3 bg-purple-50 rounded-xl">
                 <div className="w-3 h-3 bg-purple-500 rounded-full animate-pulse"></div>
                 <div className="flex-1">
-                  <p className="text-sm font-semibold text-gray-900">Inventory updated</p>
-                  <p className="text-xs text-gray-500">Medication restocked - 2 hours ago</p>
+                  <p className="text-sm font-semibold text-gray-900">{t("Inventory updated")}</p>
+                  <p className="text-xs text-gray-500">{t("Medication restocked - 2 hours ago")}</p>
                 </div>
               </div>
             </div>
@@ -300,9 +301,9 @@ export default function DashboardPage() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         <Card className="animate-fade-in">
           <CardHeader>
-            <CardTitle className="text-xl font-semibold text-gray-900">System Status</CardTitle>
+            <CardTitle className="text-xl font-semibold text-gray-900">{t("System Status")}</CardTitle>
             <CardDescription className="text-gray-600">
-              Current system health and performance
+              {t("Current system health and performance")}
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -310,30 +311,30 @@ export default function DashboardPage() {
               <div className="flex items-center justify-between p-3 bg-gray-50 rounded-xl">
                 <div className="flex items-center space-x-3">
                   <div className="w-3 h-3 bg-green-500 rounded-full"></div>
-                  <span className="text-sm font-medium text-gray-900">Database</span>
+                  <span className="text-sm font-medium text-gray-900">{t("Database")}</span>
                 </div>
-                <span className="text-xs text-green-600 font-medium">Online</span>
+                <span className="text-xs text-green-600 font-medium">{t("Online")}</span>
               </div>
               <div className="flex items-center justify-between p-3 bg-gray-50 rounded-xl">
                 <div className="flex items-center space-x-3">
                   <div className="w-3 h-3 bg-green-500 rounded-full"></div>
-                  <span className="text-sm font-medium text-gray-900">API Server</span>
+                  <span className="text-sm font-medium text-gray-900">{t("API Server")}</span>
                 </div>
-                <span className="text-xs text-green-600 font-medium">Healthy</span>
+                <span className="text-xs text-green-600 font-medium">{t("Healthy")}</span>
               </div>
               <div className="flex items-center justify-between p-3 bg-gray-50 rounded-xl">
                 <div className="flex items-center space-x-3">
                   <div className="w-3 h-3 bg-yellow-500 rounded-full"></div>
-                  <span className="text-sm font-medium text-gray-900">Storage</span>
+                  <span className="text-sm font-medium text-gray-900">{t("Storage")}</span>
                 </div>
-                <span className="text-xs text-yellow-600 font-medium">75% Used</span>
+                <span className="text-xs text-yellow-600 font-medium">{t("75% Used")}</span>
               </div>
               <div className="flex items-center justify-between p-3 bg-gray-50 rounded-xl">
                 <div className="flex items-center space-x-3">
                   <div className="w-3 h-3 bg-green-500 rounded-full"></div>
-                  <span className="text-sm font-medium text-gray-900">Backup</span>
+                  <span className="text-sm font-medium text-gray-900">{t("Backup")}</span>
                 </div>
-                <span className="text-xs text-green-600 font-medium">Last: 2h ago</span>
+                <span className="text-xs text-green-600 font-medium">{t("Last: 2h ago")}</span>
               </div>
             </div>
           </CardContent>
@@ -341,28 +342,28 @@ export default function DashboardPage() {
 
         <Card className="animate-fade-in">
           <CardHeader>
-            <CardTitle className="text-xl font-semibold text-gray-900">Performance Metrics</CardTitle>
+            <CardTitle className="text-xl font-semibold text-gray-900">{t("Performance Metrics")}</CardTitle>
             <CardDescription className="text-gray-600">
-              Key performance indicators
+              {t("Key performance indicators")}
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="space-y-4">
               <div className="flex items-center justify-between p-3 bg-gray-50 rounded-xl">
-                <span className="text-sm font-medium text-gray-900">Response Time</span>
-                <span className="text-xs text-green-600 font-medium">45ms</span>
+                <span className="text-sm font-medium text-gray-900">{t("Response Time")}</span>
+                <span className="text-xs text-green-600 font-medium">{t("45ms")}</span>
               </div>
               <div className="flex items-center justify-between p-3 bg-gray-50 rounded-xl">
-                <span className="text-sm font-medium text-gray-900">Uptime</span>
+                <span className="text-sm font-medium text-gray-900">{t("Uptime")}</span>
                 <span className="text-xs text-green-600 font-medium">99.9%</span>
               </div>
               <div className="flex items-center justify-between p-3 bg-gray-50 rounded-xl">
-                <span className="text-sm font-medium text-gray-900">Active Sessions</span>
+                <span className="text-sm font-medium text-gray-900">{t("Active Sessions")}</span>
                 <span className="text-xs text-blue-600 font-medium">1,247</span>
               </div>
               <div className="flex items-center justify-between p-3 bg-gray-50 rounded-xl">
-                <span className="text-sm font-medium text-gray-900">Data Sync</span>
-                <span className="text-xs text-green-600 font-medium">Real-time</span>
+                <span className="text-sm font-medium text-gray-900">{t("Data Sync")}</span>
+                <span className="text-xs text-green-600 font-medium">{t("Real-time")}</span>
               </div>
             </div>
           </CardContent>

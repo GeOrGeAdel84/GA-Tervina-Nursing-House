@@ -22,6 +22,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/u
 import { formatDate } from '@/lib/utils'
 import type { Doctor } from '@/types/api'
 import toast from 'react-hot-toast'
+import { t } from '@/lib/i18n/translate';
 
 export default function DoctorsPage() {
   const [doctors, setDoctors] = useState<Doctor[]>([])
@@ -91,7 +92,7 @@ export default function DoctorsPage() {
       <div className="flex items-center justify-center min-h-[400px]">
         <div className="text-center">
           <div className="loading-spinner w-12 h-12 mx-auto mb-4"></div>
-          <p className="text-gray-600">Loading doctors...</p>
+          <p className="text-gray-600">{t("Loading doctors...")}</p>
         </div>
       </div>
     )
@@ -103,35 +104,35 @@ export default function DoctorsPage() {
         {/* Header */}
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-3xl font-bold text-gray-900">Doctors</h1>
-            <p className="text-gray-600">Manage doctor profiles and specializations</p>
+            <h1 className="text-3xl font-bold text-gray-900">{t("Doctors")}</h1>
+            <p className="text-gray-600">{t("Manage doctor profiles and specializations")}</p>
           </div>
           <Button className="flex items-center space-x-2" onClick={openAddForm}>
             <Plus className="w-4 h-4" />
-            <span>Add Doctor</span>
+            <span>{t("Add Doctor")}</span>
           </Button>
         </div>
 
         {/* Search and Filters */}
         <Card>
           <CardHeader>
-            <CardTitle>Search & Filter</CardTitle>
-            <CardDescription>Find doctors by name, specialization, or email</CardDescription>
+            <CardTitle>{t("Search & Filter")}</CardTitle>
+            <CardDescription>{t("Find doctors by name, specialization, or email")}</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="flex items-center space-x-4">
               <div className="flex-1 relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
+                <Search className="absolute start-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
                 <Input
-                  placeholder="Search doctors..."
+                  placeholder={t("Search doctors...")}
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="pl-10"
+                  className="ps-10"
                 />
               </div>
               <Button variant="outline" className="flex items-center space-x-2">
                 <Filter className="w-4 h-4" />
-                <span>Filters</span>
+                <span>{t("Filters")}</span>
               </Button>
             </div>
           </CardContent>
@@ -142,9 +143,9 @@ export default function DoctorsPage() {
           <CardHeader>
             <div className="flex items-center justify-between">
               <div>
-                <CardTitle>All Doctors</CardTitle>
+                <CardTitle>{t("All Doctors")}</CardTitle>
                 <CardDescription>
-                  {filteredDoctors.length} of {doctors.length} doctors
+                  {t(`${filteredDoctors.length} of ${doctors.length} doctors`)}
                 </CardDescription>
               </div>
             </div>
@@ -154,12 +155,12 @@ export default function DoctorsPage() {
               <table className="w-full">
                 <thead>
                   <tr className="border-b border-gray-200">
-                    <th className="text-left py-3 px-4 font-medium text-gray-900">Doctor</th>
-                    <th className="text-left py-3 px-4 font-medium text-gray-900">ID</th>
-                    <th className="text-left py-3 px-4 font-medium text-gray-900">Specialization</th>
-                    <th className="text-left py-3 px-4 font-medium text-gray-900">Contact</th>
-                    <th className="text-left py-3 px-4 font-medium text-gray-900">Status</th>
-                    <th className="text-left py-3 px-4 font-medium text-gray-900">Actions</th>
+                    <th className="text-start py-3 px-4 font-medium text-gray-900">{t("Doctor")}</th>
+                    <th className="text-start py-3 px-4 font-medium text-gray-900">{t("ID")}</th>
+                    <th className="text-start py-3 px-4 font-medium text-gray-900">{t("Specialization")}</th>
+                    <th className="text-start py-3 px-4 font-medium text-gray-900">{t("Contact")}</th>
+                    <th className="text-start py-3 px-4 font-medium text-gray-900">{t("Status")}</th>
+                    <th className="text-start py-3 px-4 font-medium text-gray-900">{t("Actions")}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -186,11 +187,11 @@ export default function DoctorsPage() {
                         <p className="text-sm text-gray-500">{doctor.education}</p>
                       </td>
                       <td className="py-4 px-4">
-                        <p className="text-gray-900">{doctor.phone}</p>
+                        <p className="text-gray-900" dir="ltr">{doctor.phone}</p>
                       </td>
                       <td className="py-4 px-4">
                         <Badge className={getStatusColor(doctor.status)}>
-                          {doctor.status}
+                          {t(doctor.status)}
                         </Badge>
                       </td>
                       <td className="py-4 px-4">
@@ -215,9 +216,9 @@ export default function DoctorsPage() {
             {filteredDoctors.length === 0 && (
               <div className="text-center py-12">
                 <UserCheck className="w-12 h-12 text-gray-400 mx-auto mb-4" />
-                <h3 className="text-lg font-medium text-gray-900 mb-2">No doctors found</h3>
+                <h3 className="text-lg font-medium text-gray-900 mb-2">{t("No doctors found")}</h3>
                 <p className="text-gray-600">
-                  {searchTerm ? 'Try adjusting your search terms.' : 'Get started by adding your first doctor.'}
+                  {t(searchTerm ? 'Try adjusting your search terms.' : 'Get started by adding your first doctor.')}
                 </p>
               </div>
             )}
@@ -229,7 +230,7 @@ export default function DoctorsPage() {
       <Dialog open={showAddForm} onOpenChange={setShowAddForm}>
         <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle>Add New Doctor</DialogTitle>
+            <DialogTitle>{t("Add New Doctor")}</DialogTitle>
           </DialogHeader>
           <DoctorForm 
             onDoctorAdded={handleCreateOrUpdate}
@@ -242,7 +243,7 @@ export default function DoctorsPage() {
       <Dialog open={showEditForm} onOpenChange={setShowEditForm}>
         <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle>Edit Doctor</DialogTitle>
+            <DialogTitle>{t("Edit Doctor")}</DialogTitle>
           </DialogHeader>
           {editingDoctor && (
             <DoctorForm 

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Patient, BillCreate, BillUpdate, Bill } from '@/types/api';
+import { t } from '@/lib/i18n/translate';
 
 interface BillFormProps {
   onBillAdded: (data: BillCreate | BillUpdate) => Promise<void>;
@@ -68,7 +69,7 @@ export default function BillForm({ onBillAdded, onCancel, patients, bill }: Bill
       <form onSubmit={handleSubmit} className="space-y-6">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="flex flex-col gap-2">
-            <label className="font-bold text-emerald-700 text-lg">Patient</label>
+            <label className="font-bold text-emerald-700 text-lg">{t("Patient")}</label>
             <select
               name="patient_id"
               value={form.patient_id}
@@ -76,14 +77,14 @@ export default function BillForm({ onBillAdded, onCancel, patients, bill }: Bill
               required
               className="p-2 border border-gray-300 rounded"
             >
-              <option value={0}>Select Patient</option>
+              <option value={0}>{t("Select Patient")}</option>
               {patients.map((p) => (
                 <option key={p.id} value={p.id}>{`${p.first_name} ${p.last_name}`}</option>
               ))}
             </select>
           </div>
           <div className="flex flex-col gap-2">
-            <label className="font-bold text-emerald-700 text-lg">Bill Date</label>
+            <label className="font-bold text-emerald-700 text-lg">{t("Bill Date")}</label>
             <input
               name="bill_date"
               type="date"
@@ -96,7 +97,7 @@ export default function BillForm({ onBillAdded, onCancel, patients, bill }: Bill
         </div>
 
         <div className="flex flex-col gap-2">
-          <label className="font-bold text-emerald-700 text-lg">Due Date</label>
+          <label className="font-bold text-emerald-700 text-lg">{t("Due Date")}</label>
           <input
             name="due_date"
             type="date"
@@ -109,7 +110,7 @@ export default function BillForm({ onBillAdded, onCancel, patients, bill }: Bill
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="flex flex-col gap-2">
-            <label className="font-bold text-emerald-700 text-lg">Subtotal</label>
+            <label className="font-bold text-emerald-700 text-lg">{t("Subtotal")}</label>
             <input
               name="subtotal"
               type="number"
@@ -122,7 +123,7 @@ export default function BillForm({ onBillAdded, onCancel, patients, bill }: Bill
             />
           </div>
           <div className="flex flex-col gap-2">
-            <label className="font-bold text-emerald-700 text-lg">Tax Amount</label>
+            <label className="font-bold text-emerald-700 text-lg">{t("Tax Amount")}</label>
             <input
               name="tax_amount"
               type="number"
@@ -134,7 +135,7 @@ export default function BillForm({ onBillAdded, onCancel, patients, bill }: Bill
             />
           </div>
           <div className="flex flex-col gap-2">
-            <label className="font-bold text-emerald-700 text-lg">Discount Amount</label>
+            <label className="font-bold text-emerald-700 text-lg">{t("Discount Amount")}</label>
             <input
               name="discount_amount"
               type="number"
@@ -148,7 +149,7 @@ export default function BillForm({ onBillAdded, onCancel, patients, bill }: Bill
         </div>
 
         <div className="flex flex-col gap-2">
-          <label className="font-bold text-emerald-700 text-lg">Total Amount</label>
+          <label className="font-bold text-emerald-700 text-lg">{t("Total Amount")}</label>
           <input
             name="total_amount"
             type="number"
@@ -162,12 +163,12 @@ export default function BillForm({ onBillAdded, onCancel, patients, bill }: Bill
         </div>
 
         <div className="flex flex-col gap-2">
-          <label className="font-bold text-emerald-700 text-lg">Notes</label>
+          <label className="font-bold text-emerald-700 text-lg">{t("Notes")}</label>
           <textarea
             name="notes"
             value={form.notes}
             onChange={handleChange}
-            placeholder="Additional notes about the bill"
+            placeholder={t("Additional notes about the bill")}
             className="p-2 border border-gray-300 rounded h-20"
           />
         </div>
@@ -179,14 +180,14 @@ export default function BillForm({ onBillAdded, onCancel, patients, bill }: Bill
             onClick={onCancel}
             disabled={loading}
           >
-            Cancel
+            {t("Cancel")}
           </Button>
           <Button
             type="submit"
             disabled={loading}
             className="bg-emerald-600 hover:bg-emerald-700"
           >
-            {loading ? 'Saving...' : bill ? 'Update Bill' : 'Add Bill'}
+            {t(loading ? 'Saving...' : bill ? 'Update Bill' : 'Add Bill')}
           </Button>
         </div>
       </form>

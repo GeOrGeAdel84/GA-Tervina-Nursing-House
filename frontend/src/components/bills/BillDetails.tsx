@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { patientsAPI } from "@/lib/api";
 import { Bill } from '@/types/api';
+import { t } from '@/lib/i18n/translate';
 
 export default function BillDetails({ bill, onClose }: { bill: Bill; onClose: () => void }) {
   const printRef = useRef<HTMLDivElement>(null);
@@ -20,9 +21,9 @@ export default function BillDetails({ bill, onClose }: { bill: Bill; onClose: ()
       if (win) {
         win.document.open();
         win.document.write(`
-          <html><head><title>Bill</title>
+          <html><head><title>${t('Bill')}</title>
           <style>
-            body { font-family: Arial, sans-serif; margin: 40px; }
+            body { font-family: 'Noto Sans Arabic', Arial, sans-serif; margin: 40px; direction: rtl; }
             .bill-header { text-align: center; margin-bottom: 32px; }
             .bill-table { width: 100%; border-collapse: collapse; margin-bottom: 24px; }
             .bill-table th, .bill-table td { border: 1px solid #ccc; padding: 8px; }
@@ -40,8 +41,8 @@ export default function BillDetails({ bill, onClose }: { bill: Bill; onClose: ()
 
   return (
     <div ref={printRef} className="bg-white p-8 rounded-xl shadow-xl max-w-2xl mx-auto">
-      <button onClick={onClose} className="mt-6 btn w-full">Close</button>
-      <button onClick={handlePrint} className="mt-2 btn w-full">Print</button>
+      <button onClick={onClose} className="mt-6 btn w-full">{t("Close")}</button>
+      <button onClick={handlePrint} className="mt-2 btn w-full">{t("Print")}</button>
     </div>
   );
 } 

@@ -3,6 +3,7 @@
 import { useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { ROUTES } from '@/lib/constants'
+import { t } from '@/lib/i18n/translate';
 
 export default function HomePage() {
   const router = useRouter()
@@ -47,7 +48,7 @@ export default function HomePage() {
     <div className="min-h-screen flex items-center justify-center bg-gray-50">
       <div className="text-center">
         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
-        <p className="text-gray-600">Redirecting to dashboard...</p>
+        <p className="text-gray-600">{t("Redirecting to dashboard...")}</p>
       </div>
     </div>
   )

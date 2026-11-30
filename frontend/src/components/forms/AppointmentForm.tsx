@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Patient, Doctor, Appointment, AppointmentCreate, AppointmentUpdate } from '@/types/api';
+import { t } from '@/lib/i18n/translate';
 
 interface AppointmentFormProps {
   onAppointmentAdded: (data: AppointmentCreate | AppointmentUpdate) => Promise<void>;
@@ -52,7 +53,7 @@ export default function AppointmentForm({ onAppointmentAdded, onCancel, patients
       <form onSubmit={handleSubmit} className="space-y-6">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="flex flex-col gap-2">
-            <label className="font-bold text-emerald-700 text-lg">Patient</label>
+            <label className="font-bold text-emerald-700 text-lg">{t("Patient")}</label>
             <select
               name="patient_id"
               value={form.patient_id}
@@ -60,14 +61,14 @@ export default function AppointmentForm({ onAppointmentAdded, onCancel, patients
               required
               className="p-2 border border-gray-300 rounded"
             >
-              <option value={0}>Select Patient</option>
+              <option value={0}>{t("Select Patient")}</option>
               {patients.map((p) => (
                 <option key={p.id} value={p.id}>{`${p.first_name} ${p.last_name}`}</option>
               ))}
             </select>
           </div>
           <div className="flex flex-col gap-2">
-            <label className="font-bold text-emerald-700 text-lg">Doctor</label>
+            <label className="font-bold text-emerald-700 text-lg">{t("Doctor")}</label>
             <select
               name="doctor_id"
               value={form.doctor_id}
@@ -75,7 +76,7 @@ export default function AppointmentForm({ onAppointmentAdded, onCancel, patients
               required
               className="p-2 border border-gray-300 rounded"
             >
-              <option value={0}>Select Doctor</option>
+              <option value={0}>{t("Select Doctor")}</option>
               {doctors.map((d) => (
                 <option key={d.id} value={d.id}>{`${d.first_name} ${d.last_name}`}</option>
               ))}
@@ -85,7 +86,7 @@ export default function AppointmentForm({ onAppointmentAdded, onCancel, patients
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="flex flex-col gap-2">
-            <label className="font-bold text-emerald-700 text-lg">Date & Time</label>
+            <label className="font-bold text-emerald-700 text-lg">{t("Date & Time")}</label>
             <input
               name="scheduled_datetime"
               type="datetime-local"
@@ -96,7 +97,7 @@ export default function AppointmentForm({ onAppointmentAdded, onCancel, patients
             />
           </div>
           <div className="flex flex-col gap-2">
-            <label className="font-bold text-emerald-700 text-lg">Duration (minutes)</label>
+            <label className="font-bold text-emerald-700 text-lg">{t("Duration (minutes)")}</label>
             <input
               name="duration_minutes"
               type="number"
@@ -111,20 +112,20 @@ export default function AppointmentForm({ onAppointmentAdded, onCancel, patients
         </div>
 
         <div className="flex flex-col gap-2">
-          <label className="font-bold text-emerald-700 text-lg">Reason</label>
+          <label className="font-bold text-emerald-700 text-lg">{t("Reason")}</label>
           <input
             name="reason"
             value={form.reason}
             onChange={handleChange}
             required
-            placeholder="e.g. Annual checkup"
+            placeholder={t("e.g. Annual checkup")}
             className="p-2 border border-gray-300 rounded"
           />
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="flex flex-col gap-2">
-            <label className="font-bold text-emerald-700 text-lg">Status</label>
+            <label className="font-bold text-emerald-700 text-lg">{t("Status")}</label>
             <select
               name="status"
               value={form.status}
@@ -132,23 +133,23 @@ export default function AppointmentForm({ onAppointmentAdded, onCancel, patients
               required
               className="p-2 border border-gray-300 rounded"
             >
-              <option value="scheduled">Scheduled</option>
-              <option value="confirmed">Confirmed</option>
-              <option value="in_progress">In Progress</option>
-              <option value="completed">Completed</option>
-              <option value="cancelled">Cancelled</option>
-              <option value="no_show">No Show</option>
+              <option value="scheduled">{t("Scheduled")}</option>
+              <option value="confirmed">{t("Confirmed")}</option>
+              <option value="in_progress">{t("In Progress")}</option>
+              <option value="completed">{t("Completed")}</option>
+              <option value="cancelled">{t("Cancelled")}</option>
+              <option value="no_show">{t("No Show")}</option>
             </select>
           </div>
         </div>
 
         <div className="flex flex-col gap-2">
-          <label className="font-bold text-emerald-700 text-lg">Notes</label>
+          <label className="font-bold text-emerald-700 text-lg">{t("Notes")}</label>
           <textarea
             name="notes"
             value={form.notes}
             onChange={handleChange}
-            placeholder="Additional notes about the appointment"
+            placeholder={t("Additional notes about the appointment")}
             className="p-2 border border-gray-300 rounded h-20"
           />
         </div>
@@ -160,14 +161,14 @@ export default function AppointmentForm({ onAppointmentAdded, onCancel, patients
             onClick={onCancel}
             disabled={loading}
           >
-            Cancel
+            {t("Cancel")}
           </Button>
           <Button
             type="submit"
             disabled={loading}
             className="bg-emerald-600 hover:bg-emerald-700"
           >
-            {loading ? 'Saving...' : appointment ? 'Update Appointment' : 'Add Appointment'}
+            {t(loading ? 'Saving...' : appointment ? 'Update Appointment' : 'Add Appointment')}
           </Button>
         </div>
       </form>

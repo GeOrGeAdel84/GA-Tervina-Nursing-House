@@ -13,6 +13,7 @@ import {
   TrendingDown
 } from 'lucide-react';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar, PieChart, Pie, Cell } from 'recharts';
+import { t } from '@/lib/i18n/translate';
 
 interface DashboardStats {
   totalPatients: number;
@@ -66,27 +67,27 @@ const DashboardStats: React.FC = () => {
   };
 
   const appointmentData = [
-    { name: 'Mon', appointments: 15 },
-    { name: 'Tue', appointments: 22 },
-    { name: 'Wed', appointments: 18 },
-    { name: 'Thu', appointments: 25 },
-    { name: 'Fri', appointments: 20 },
-    { name: 'Sat', appointments: 12 },
-    { name: 'Sun', appointments: 8 }
+    { name: t('Mon'), appointments: 15 },
+    { name: t('Tue'), appointments: 22 },
+    { name: t('Wed'), appointments: 18 },
+    { name: t('Thu'), appointments: 25 },
+    { name: t('Fri'), appointments: 20 },
+    { name: t('Sat'), appointments: 12 },
+    { name: t('Sun'), appointments: 8 }
   ];
 
   const revenueData = [
-    { name: 'Jan', revenue: 45000 },
-    { name: 'Feb', revenue: 52000 },
-    { name: 'Mar', revenue: 48000 },
-    { name: 'Apr', revenue: 61000 },
-    { name: 'May', revenue: 55000 },
-    { name: 'Jun', revenue: 67000 }
+    { name: t('Jan'), revenue: 45000 },
+    { name: t('Feb'), revenue: 52000 },
+    { name: t('Mar'), revenue: 48000 },
+    { name: t('Apr'), revenue: 61000 },
+    { name: t('May'), revenue: 55000 },
+    { name: t('Jun'), revenue: 67000 }
   ];
 
   const patientDistribution = [
-    { name: 'Male', value: 45, color: '#3B82F6' },
-    { name: 'Female', value: 55, color: '#EC4899' }
+    { name: t('Male'), value: 45, color: '#3B82F6' },
+    { name: t('Female'), value: 55, color: '#EC4899' }
   ];
 
   const StatCard: React.FC<{
@@ -104,9 +105,9 @@ const DashboardStats: React.FC = () => {
           {trend && (
             <div className="flex items-center mt-2">
               {trend === 'up' ? (
-                <TrendingUp className="w-4 h-4 text-green-500 mr-1" />
+                <TrendingUp className="w-4 h-4 text-green-500 me-1" />
               ) : (
-                <TrendingDown className="w-4 h-4 text-red-500 mr-1" />
+                <TrendingDown className="w-4 h-4 text-red-500 me-1" />
               )}
               <span className={`text-sm ${trend === 'up' ? 'text-green-600' : 'text-red-600'}`}>
                 {trendValue}
@@ -141,26 +142,26 @@ const DashboardStats: React.FC = () => {
       {/* Stats Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         <StatCard
-          title="Total Patients"
+          title={t("Total Patients")}
           value={stats.totalPatients.toLocaleString()}
           icon={<Users className="w-6 h-6 text-blue-600" />}
           trend="up"
           trendValue="+12% this month"
         />
         <StatCard
-          title="Active Doctors"
+          title={t("Active Doctors")}
           value={stats.totalDoctors}
           icon={<Stethoscope className="w-6 h-6 text-green-600" />}
           trend="up"
           trendValue="+2 this month"
         />
         <StatCard
-          title="Today's Appointments"
+          title={t("Today's Appointments")}
           value={stats.appointmentsToday}
           icon={<Calendar className="w-6 h-6 text-purple-600" />}
         />
         <StatCard
-          title="Total Revenue"
+          title={t("Total Revenue")}
           value={`$${stats.totalRevenue.toLocaleString()}`}
           icon={<DollarSign className="w-6 h-6 text-green-600" />}
           trend="up"
@@ -172,7 +173,7 @@ const DashboardStats: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Appointments Chart */}
         <Card className="p-6">
-          <h3 className="text-lg font-semibold mb-4">Weekly Appointments</h3>
+          <h3 className="text-lg font-semibold mb-4">{t("Weekly Appointments")}</h3>
           <ResponsiveContainer width="100%" height={300}>
             <BarChart data={appointmentData}>
               <CartesianGrid strokeDasharray="3 3" />
@@ -186,7 +187,7 @@ const DashboardStats: React.FC = () => {
 
         {/* Revenue Chart */}
         <Card className="p-6">
-          <h3 className="text-lg font-semibold mb-4">Monthly Revenue</h3>
+          <h3 className="text-lg font-semibold mb-4">{t("Monthly Revenue")}</h3>
           <ResponsiveContainer width="100%" height={300}>
             <LineChart data={revenueData}>
               <CartesianGrid strokeDasharray="3 3" />
@@ -202,7 +203,7 @@ const DashboardStats: React.FC = () => {
       {/* Additional Stats */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <Card className="p-6">
-          <h3 className="text-lg font-semibold mb-4">Patient Distribution</h3>
+          <h3 className="text-lg font-semibold mb-4">{t("Patient Distribution")}</h3>
           <ResponsiveContainer width="100%" height={200}>
             <PieChart>
               <Pie
@@ -224,20 +225,20 @@ const DashboardStats: React.FC = () => {
 
         <Card className="p-6">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-lg font-semibold">Medical Records</h3>
+            <h3 className="text-lg font-semibold">{t("Medical Records")}</h3>
             <FileText className="w-5 h-5 text-blue-600" />
           </div>
           <div className="space-y-3">
             <div className="flex justify-between">
-              <span className="text-gray-600">Total Records</span>
+              <span className="text-gray-600">{t("Total Records")}</span>
               <span className="font-semibold">{stats.totalRecords}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-gray-600">This Month</span>
+              <span className="text-gray-600">{t("This Month")}</span>
               <span className="font-semibold text-green-600">+156</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-gray-600">Pending Review</span>
+              <span className="text-gray-600">{t("Pending Review")}</span>
               <span className="font-semibold text-orange-600">23</span>
             </div>
           </div>
@@ -245,20 +246,20 @@ const DashboardStats: React.FC = () => {
 
         <Card className="p-6">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-lg font-semibold">Inventory Status</h3>
+            <h3 className="text-lg font-semibold">{t("Inventory Status")}</h3>
             <Package className="w-5 h-5 text-purple-600" />
           </div>
           <div className="space-y-3">
             <div className="flex justify-between">
-              <span className="text-gray-600">Total Items</span>
+              <span className="text-gray-600">{t("Total Items")}</span>
               <span className="font-semibold">{stats.totalInventory}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-gray-600">Low Stock</span>
+              <span className="text-gray-600">{t("Low Stock")}</span>
               <span className="font-semibold text-red-600">12</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-gray-600">Out of Stock</span>
+              <span className="text-gray-600">{t("Out of Stock")}</span>
               <span className="font-semibold text-red-600">3</span>
             </div>
           </div>

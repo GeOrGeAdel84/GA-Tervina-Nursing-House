@@ -9,6 +9,7 @@ import { Doctor, DoctorCreate, DoctorUpdate } from '@/types/api';
 import { doctorsAPI } from '@/lib/api';
 import DoctorForm from '@/components/forms/DoctorForm';
 import toast from 'react-hot-toast';
+import { t } from '@/lib/i18n/translate';
 
 interface DoctorListProps {
   doctors?: Doctor[];
@@ -88,12 +89,12 @@ export default function DoctorList({ doctors: initialDoctors, onDoctorsChange }:
     <Card>
       <CardHeader>
         <div className="flex items-center justify-between">
-          <CardTitle>Doctors</CardTitle>
+          <CardTitle>{t("Doctors")}</CardTitle>
           <Button 
             className="flex items-center gap-2"
             onClick={openAddForm}
           >
-            <span>➕</span> Add Doctor
+            <span>➕</span> {t("Add Doctor")}
           </Button>
         </div>
       </CardHeader>
@@ -102,7 +103,7 @@ export default function DoctorList({ doctors: initialDoctors, onDoctorsChange }:
           <div className="flex items-center justify-center min-h-[400px]">
             <div className="text-center">
               <div className="loading-spinner w-12 h-12 mx-auto mb-4"></div>
-              <p className="text-gray-600">Loading doctors...</p>
+              <p className="text-gray-600">{t("Loading doctors...")}</p>
             </div>
           </div>
         ) : (
@@ -110,7 +111,7 @@ export default function DoctorList({ doctors: initialDoctors, onDoctorsChange }:
             {doctors.length === 0 ? (
               <tr>
                 <td colSpan={6} className="text-center py-8 text-emerald-400">
-                  No doctors found.
+                  {t("No doctors found.")}
                 </td>
               </tr>
             ) : (
@@ -118,7 +119,7 @@ export default function DoctorList({ doctors: initialDoctors, onDoctorsChange }:
                 <tr key={doctor.id}>
                   <td>{`${doctor.first_name} ${doctor.last_name}`}</td>
                   <td>{doctor.specialization}</td>
-                  <td>{doctor.phone}</td>
+                  <td dir="ltr">{doctor.phone}</td>
                   <td>{doctor.email}</td>
                   <td>
                     <span className={`px-2 py-1 rounded-full text-xs ${
@@ -126,7 +127,7 @@ export default function DoctorList({ doctors: initialDoctors, onDoctorsChange }:
                         ? 'bg-green-100 text-green-800' 
                         : 'bg-red-100 text-red-800'
                     }`}>
-                      {doctor.is_active ? 'Active' : 'Inactive'}
+                      {t(doctor.is_active ? 'Active' : 'Inactive')}
                     </span>
                   </td>
                   <td>
@@ -136,14 +137,14 @@ export default function DoctorList({ doctors: initialDoctors, onDoctorsChange }:
                         size="sm"
                         onClick={() => openEditForm(doctor)}
                       >
-                        Edit
+                        {t("Edit")}
                       </Button>
                       <Button
                         variant="destructive"
                         size="sm"
                         onClick={() => handleDeleteDoctor(doctor.id)}
                       >
-                        Delete
+                        {t("Delete")}
                       </Button>
                     </div>
                   </td>
@@ -158,7 +159,7 @@ export default function DoctorList({ doctors: initialDoctors, onDoctorsChange }:
       <Dialog open={showAddForm} onOpenChange={setShowAddForm}>
         <DialogContent className="max-w-2xl">
           <DialogHeader>
-            <DialogTitle>Add New Doctor</DialogTitle>
+            <DialogTitle>{t("Add New Doctor")}</DialogTitle>
           </DialogHeader>
           <DoctorForm 
             onDoctorAdded={handleCreateOrUpdate}
@@ -171,7 +172,7 @@ export default function DoctorList({ doctors: initialDoctors, onDoctorsChange }:
       <Dialog open={showEditForm} onOpenChange={setShowEditForm}>
         <DialogContent className="max-w-2xl">
           <DialogHeader>
-            <DialogTitle>Edit Doctor</DialogTitle>
+            <DialogTitle>{t("Edit Doctor")}</DialogTitle>
           </DialogHeader>
           {editingDoctor && (
             <DoctorForm 

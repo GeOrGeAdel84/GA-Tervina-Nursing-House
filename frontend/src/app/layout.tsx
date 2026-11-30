@@ -3,10 +3,11 @@ import "./globals.css"
 import type { Metadata, Viewport } from "next"
 import { Toaster } from "react-hot-toast"
 import { ThemeProvider } from "@/components/providers/theme-provider"
+import { LanguageProvider } from "@/lib/i18n/LanguageProvider"
 
 export const metadata: Metadata = {
-  title: "GA Tervina Nursing - Premium Healthcare Management System",
-  description: "Modern, Apple-inspired healthcare management system for hospitals and clinics",
+  title: "GA Tervina Nursing | نظام إدارة الرعاية الصحية",
+  description: "نظام إدارة رعاية صحية للمستشفيات والعيادات",
   keywords: "healthcare, hospital management, medical software, patient care",
   authors: [{ name: "GeOrGe Adel" }],
 }
@@ -23,10 +24,12 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className="h-full">
+    <html lang="ar" dir="rtl" className="h-full">
       <body className="h-full antialiased">
         <ThemeProvider>
-          {children}
+          <LanguageProvider>
+            {children}
+          </LanguageProvider>
           <Toaster 
             position="top-right"
             toastOptions={{

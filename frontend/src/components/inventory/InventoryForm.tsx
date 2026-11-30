@@ -2,6 +2,7 @@ import { Card } from "@/components/ui/card";
 import { useState } from "react";
 import { inventoryAPI } from "@/lib/api";
 import { InventoryItem } from '@/types/api';
+import { t } from '@/lib/i18n/translate';
 
 export default function InventoryForm({ onItemAdded }: { onItemAdded?: () => void }) {
   const [form, setForm] = useState({
@@ -47,50 +48,50 @@ export default function InventoryForm({ onItemAdded }: { onItemAdded?: () => voi
     <Card className="max-w-lg mb-8">
       <form onSubmit={handleSubmit} className="flex flex-col gap-6">
         <div className="flex flex-col gap-2">
-          <label className="font-bold text-emerald-700 text-lg">Name</label>
+          <label className="font-bold text-emerald-700 text-lg">{t("Name")}</label>
           <input
             name="name"
             type="text"
-            placeholder="e.g. Paracetamol"
+            placeholder={t("e.g. Paracetamol")}
             value={form.name}
             onChange={handleChange}
             required
           />
         </div>
         <div className="flex flex-col gap-2">
-          <label className="font-bold text-emerald-700 text-lg">Description</label>
+          <label className="font-bold text-emerald-700 text-lg">{t("Description")}</label>
           <input
             name="description"
             type="text"
-            placeholder="e.g. Pain relief medication"
+            placeholder={t("e.g. Pain relief medication")}
             value={form.description}
             onChange={handleChange}
           />
         </div>
         <div className="flex flex-col gap-2">
-          <label className="font-bold text-emerald-700 text-lg">Category</label>
+          <label className="font-bold text-emerald-700 text-lg">{t("Category")}</label>
           <input
             name="category"
             type="text"
-            placeholder="e.g. Medicine"
+            placeholder={t("e.g. Medicine")}
             value={form.category}
             onChange={handleChange}
             required
           />
         </div>
         <div className="flex flex-col gap-2">
-          <label className="font-bold text-emerald-700 text-lg">Unit</label>
+          <label className="font-bold text-emerald-700 text-lg">{t("Unit")}</label>
           <input
             name="unit"
             type="text"
-            placeholder="e.g. tablets"
+            placeholder={t("e.g. tablets")}
             value={form.unit}
             onChange={handleChange}
             required
           />
         </div>
         <div className="flex flex-col gap-2">
-          <label className="font-bold text-emerald-700 text-lg">Current Quantity</label>
+          <label className="font-bold text-emerald-700 text-lg">{t("Current Quantity")}</label>
           <input
             name="current_quantity"
             type="number"
@@ -101,7 +102,7 @@ export default function InventoryForm({ onItemAdded }: { onItemAdded?: () => voi
           />
         </div>
         <div className="flex flex-col gap-2">
-          <label className="font-bold text-emerald-700 text-lg">Minimum Quantity</label>
+          <label className="font-bold text-emerald-700 text-lg">{t("Minimum Quantity")}</label>
           <input
             name="minimum_quantity"
             type="number"
@@ -112,7 +113,7 @@ export default function InventoryForm({ onItemAdded }: { onItemAdded?: () => voi
           />
         </div>
         <div className="flex flex-col gap-2">
-          <label className="font-bold text-emerald-700 text-lg">Unit Price</label>
+          <label className="font-bold text-emerald-700 text-lg">{t("Unit Price")}</label>
           <input
             name="unit_price"
             type="number"
@@ -124,27 +125,27 @@ export default function InventoryForm({ onItemAdded }: { onItemAdded?: () => voi
           />
         </div>
         <div className="flex flex-col gap-2">
-          <label className="font-bold text-emerald-700 text-lg">Supplier</label>
+          <label className="font-bold text-emerald-700 text-lg">{t("Supplier")}</label>
           <input
             name="supplier"
             type="text"
-            placeholder="e.g. Medico Supplies"
+            placeholder={t("e.g. Medico Supplies")}
             value={form.supplier}
             onChange={handleChange}
           />
         </div>
         <div className="flex flex-col gap-2">
-          <label className="font-bold text-emerald-700 text-lg">Location</label>
+          <label className="font-bold text-emerald-700 text-lg">{t("Location")}</label>
           <input
             name="location"
             type="text"
-            placeholder="e.g. Storage Room A"
+            placeholder={t("e.g. Storage Room A")}
             value={form.location}
             onChange={handleChange}
           />
         </div>
         <button type="submit" className="mt-4 w-full flex items-center justify-center gap-2 text-lg">
-          <span>➕</span> Add Item
+          <span>➕</span> {t("Add Item")}
         </button>
       </form>
     </Card>

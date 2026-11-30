@@ -620,3 +620,25 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Arabic / RTL support
+   ------------------------------------------------------------------------- */
+html[dir="rtl"] {
+  font-family: "Cairo", "Tajawal", "Noto Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
+}
+
+/* Arabic script has no letter-spacing, so the tracked-out Latin headings are reset */
+html[dir="rtl"] .tracking-tight,
+html[dir="rtl"] .tracking-tighter,
+html[dir="rtl"] .tracking-wide,
+html[dir="rtl"] .tracking-wider,
+html[dir="rtl"] .tracking-widest {
+  letter-spacing: 0;
+}
+
+/* Keep numbers, codes and identifiers left-to-right inside Arabic text */
+html[dir="rtl"] .ltr-data {
+  direction: ltr;
+  unicode-bidi: isolate;
+}

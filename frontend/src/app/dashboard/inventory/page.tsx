@@ -8,6 +8,7 @@ import InventoryForm from '@/components/inventory/InventoryForm';
 import InventoryList from '@/components/inventory/InventoryList';
 import { inventoryAPI } from '@/lib/api';
 import { InventoryItem } from '@/types/api';
+import { t } from '@/lib/i18n/translate';
 
 export default function InventoryPage() {
   const [items, setItems] = useState<InventoryItem[]>([]);
@@ -31,16 +32,16 @@ export default function InventoryPage() {
     <div className="space-y-6 animate-fade-in">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-[28px] leading-tight font-semibold tracking-tight">Inventory</h1>
-          <p className="text-sm text-muted-foreground">Manage medical supplies and equipment</p>
+          <h1 className="text-[28px] leading-tight font-semibold tracking-tight">{t("Inventory")}</h1>
+          <p className="text-sm text-muted-foreground">{t("Manage medical supplies and equipment")}</p>
         </div>
         <Dialog open={open} onOpenChange={setOpen}>
           <DialogTrigger asChild>
-            <Button variant="primary">Add Item</Button>
+            <Button variant="primary">{t("Add Item")}</Button>
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>Add Inventory Item</DialogTitle>
+              <DialogTitle>{t("Add Inventory Item")}</DialogTitle>
             </DialogHeader>
             <InventoryForm onItemAdded={() => { setOpen(false); loadItems(); }} />
           </DialogContent>
@@ -53,12 +54,12 @@ export default function InventoryPage() {
             <table className="table min-w-[700px]">
               <thead>
                 <tr>
-                  <th>Name</th>
-                  <th>Quantity</th>
-                  <th>Unit</th>
-                  <th>Unit Price</th>
-                  <th>Supplier</th>
-                  <th>Location</th>
+                  <th>{t("Name")}</th>
+                  <th>{t("Quantity")}</th>
+                  <th>{t("Unit")}</th>
+                  <th>{t("Unit Price")}</th>
+                  <th>{t("Supplier")}</th>
+                  <th>{t("Location")}</th>
                 </tr>
               </thead>
               <tbody>
@@ -69,12 +70,12 @@ export default function InventoryPage() {
                     <td>{item.unit}</td>
                     <td>${item.price?.toFixed ? item.price.toFixed(2) : item.price}</td>
                     <td>{item.supplier}</td>
-                    <td>{item.status}</td>
+                    <td>{t(item.status)}</td>
                   </tr>
                 ))}
                 {items.length === 0 && (
                   <tr>
-                    <td colSpan={6} className="text-center text-sm text-muted-foreground py-8">No items yet</td>
+                    <td colSpan={6} className="text-center text-sm text-muted-foreground py-8">{t("No items yet")}</td>
                   </tr>
                 )}
               </tbody>

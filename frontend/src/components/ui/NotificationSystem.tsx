@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import { t } from '@/lib/i18n/translate';
 
 interface Notification {
   id: string;
@@ -131,10 +132,10 @@ export function NotificationSystem({
 
       {/* Notification Panel */}
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-96 bg-white rounded-xl shadow-xl border border-gray-200 z-50 animate-scale-in">
+        <div className="absolute end-0 mt-2 w-96 bg-white rounded-xl shadow-xl border border-gray-200 z-50 animate-scale-in">
           <div className="p-4 border-b border-gray-200">
             <div className="flex items-center justify-between">
-              <h3 className="text-lg font-semibold text-gray-900">Notifications</h3>
+              <h3 className="text-lg font-semibold text-gray-900">{t("Notifications")}</h3>
               <Button
                 variant="ghost"
                 size="sm"
@@ -154,8 +155,8 @@ export function NotificationSystem({
                 <svg className="w-12 h-12 text-gray-300 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 17h5l-5 5v-5zM4.83 19.172A4 4 0 018 20h8a4 4 0 003.17-1.828L20 14H4l.83 5.172z" />
                 </svg>
-                <p className="text-gray-500 font-medium">No notifications</p>
-                <p className="text-sm text-gray-400">You're all caught up!</p>
+                <p className="text-gray-500 font-medium">{t("No notifications")}</p>
+                <p className="text-sm text-gray-400">{t("You're all caught up!")}</p>
               </div>
             ) : (
               <div className="divide-y divide-gray-100">
@@ -183,7 +184,7 @@ export function NotificationSystem({
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center justify-between">
                             <p className="text-sm font-semibold text-gray-900">
-                              {notification.title}
+                              {t(notification.title)}
                             </p>
                             <div className="flex items-center space-x-2">
                               {!notification.read && (
@@ -195,7 +196,7 @@ export function NotificationSystem({
                             </div>
                           </div>
                           <p className="text-sm text-gray-600 mt-1">
-                            {notification.message}
+                            {t(notification.message)}
                           </p>
                         </div>
                         <Button
@@ -232,7 +233,7 @@ export function NotificationSystem({
                     });
                   }}
                 >
-                  Mark all as read
+                  {t("Mark all as read")}
                 </Button>
                 <span className="text-sm text-gray-500">
                   {unreadCount} unread

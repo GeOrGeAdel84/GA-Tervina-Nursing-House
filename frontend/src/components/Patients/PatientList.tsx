@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 
 import type { Patient } from '@/types/api';
+import { t } from '@/lib/i18n/translate';
 
 const PatientList = React.memo(function PatientList() {
   const [patients, setPatients] = useState<Patient[]>([]);
@@ -68,7 +69,7 @@ const PatientList = React.memo(function PatientList() {
       <div className="flex items-center justify-center h-64">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
-          <p className="text-gray-600">Loading patients...</p>
+          <p className="text-gray-600">{t("Loading patients...")}</p>
         </div>
       </div>
     );
@@ -79,29 +80,29 @@ const PatientList = React.memo(function PatientList() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Patients</h1>
-          <p className="text-gray-600">Manage patient records and information</p>
+          <h1 className="text-2xl font-bold text-gray-900">{t("Patients")}</h1>
+          <p className="text-gray-600">{t("Manage patient records and information")}</p>
         </div>
         <Button className="flex items-center gap-2" onClick={openAddForm}>
           <Plus className="w-4 h-4" />
-          Add Patient
+          {t("Add Patient")}
         </Button>
       </div>
 
       {/* Search and Filters */}
       <div className="flex flex-col sm:flex-row gap-4">
         <div className="relative flex-1">
-          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+          <Search className="absolute start-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
           <Input
-            placeholder="Search patients..."
+            placeholder={t("Search patients...")}
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="pl-10"
+            className="ps-10"
           />
         </div>
         <Button variant="outline" className="flex items-center gap-2">
           <Filter className="w-4 h-4" />
-          Filters
+          {t("Filters")}
         </Button>
       </div>
 
@@ -133,7 +134,7 @@ const PatientList = React.memo(function PatientList() {
                 </div>
               </div>
               <div className="flex items-center gap-2">
-                <Button variant="outline" size="sm" onClick={() => openEditForm(patient)}>Edit</Button>
+                <Button variant="outline" size="sm" onClick={() => openEditForm(patient)}>{t("Edit")}</Button>
               </div>
             </div>
           </Card>
@@ -143,8 +144,8 @@ const PatientList = React.memo(function PatientList() {
       {filteredPatients.length === 0 && (
         <div className="text-center py-12">
           <Users className="w-12 h-12 text-gray-400 mx-auto mb-4" />
-          <h3 className="text-lg font-medium text-gray-900 mb-2">No patients found</h3>
-          <p className="text-gray-600">Try adjusting your search criteria</p>
+          <h3 className="text-lg font-medium text-gray-900 mb-2">{t("No patients found")}</h3>
+          <p className="text-gray-600">{t("Try adjusting your search criteria")}</p>
         </div>
       )}
 
@@ -152,7 +153,7 @@ const PatientList = React.memo(function PatientList() {
       <Dialog open={showAddForm} onOpenChange={setShowAddForm}>
         <DialogContent className="max-w-2xl">
           <DialogHeader>
-            <DialogTitle>Add New Patient</DialogTitle>
+            <DialogTitle>{t("Add New Patient")}</DialogTitle>
           </DialogHeader>
           <PatientForm 
             onPatientAdded={handleCreateOrUpdate}
@@ -165,7 +166,7 @@ const PatientList = React.memo(function PatientList() {
       <Dialog open={showEditForm} onOpenChange={setShowEditForm}>
         <DialogContent className="max-w-2xl">
           <DialogHeader>
-            <DialogTitle>Edit Patient</DialogTitle>
+            <DialogTitle>{t("Edit Patient")}</DialogTitle>
           </DialogHeader>
           {editingPatient && (
             <PatientForm 

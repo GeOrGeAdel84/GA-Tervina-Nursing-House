@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Patient, PatientCreate, PatientUpdate } from '@/types/api';
+import { t } from '@/lib/i18n/translate';
 
 interface PatientFormProps {
   onPatientAdded: (data: PatientCreate | PatientUpdate) => Promise<void>;
@@ -118,26 +119,26 @@ export default function PatientForm({ onPatientAdded, onCancel, patient }: Patie
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="flex flex-col gap-1">
-            <label htmlFor="first_name" className="text-sm font-semibold text-gray-700">First Name</label>
+            <label htmlFor="first_name" className="text-sm font-semibold text-gray-700">{t("First Name")}</label>
             <input
               id="first_name"
               name="first_name"
               value={form.first_name}
               onChange={handleChange}
               required
-              placeholder="e.g. John"
+              placeholder={t("e.g. John")}
               className="p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
             />
           </div>
           <div className="flex flex-col gap-1">
-            <label htmlFor="last_name" className="text-sm font-semibold text-gray-700">Last Name</label>
+            <label htmlFor="last_name" className="text-sm font-semibold text-gray-700">{t("Last Name")}</label>
             <input
               id="last_name"
               name="last_name"
               value={form.last_name}
               onChange={handleChange}
               required
-              placeholder="e.g. Doe"
+              placeholder={t("e.g. Doe")}
               className="p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
             />
           </div>
@@ -145,7 +146,7 @@ export default function PatientForm({ onPatientAdded, onCancel, patient }: Patie
         
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="flex flex-col gap-1">
-            <label htmlFor="date_of_birth" className="text-sm font-semibold text-gray-700">Date of Birth</label>
+            <label htmlFor="date_of_birth" className="text-sm font-semibold text-gray-700">{t("Date of Birth")}</label>
             <input
               id="date_of_birth"
               name="date_of_birth"
@@ -157,7 +158,7 @@ export default function PatientForm({ onPatientAdded, onCancel, patient }: Patie
             />
           </div>
           <div className="flex flex-col gap-1">
-            <label htmlFor="gender" className="text-sm font-semibold text-gray-700">Gender</label>
+            <label htmlFor="gender" className="text-sm font-semibold text-gray-700">{t("Gender")}</label>
             <select
               id="gender"
               name="gender"
@@ -166,15 +167,15 @@ export default function PatientForm({ onPatientAdded, onCancel, patient }: Patie
               required
               className="p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
             >
-              <option value="male">Male</option>
-              <option value="female">Female</option>
-              <option value="other">Other</option>
+              <option value="male">{t("Male")}</option>
+              <option value="female">{t("Female")}</option>
+              <option value="other">{t("Other")}</option>
             </select>
           </div>
         </div>
 
         <div className="flex flex-col gap-1">
-          <label htmlFor="blood_group" className="text-sm font-semibold text-gray-700">Blood Group</label>
+          <label htmlFor="blood_group" className="text-sm font-semibold text-gray-700">{t("Blood Group")}</label>
           <input
             id="blood_group"
             name="blood_group"
@@ -186,21 +187,21 @@ export default function PatientForm({ onPatientAdded, onCancel, patient }: Patie
         </div>
 
         <div className="flex flex-col gap-1">
-          <label htmlFor="address" className="text-sm font-semibold text-gray-700">Address</label>
+          <label htmlFor="address" className="text-sm font-semibold text-gray-700">{t("Address")}</label>
           <input
             id="address"
             name="address"
             value={form.address}
             onChange={handleChange}
             required
-            placeholder="e.g. 123 Main St, City"
+            placeholder={t("e.g. 123 Main St, City")}
             className="p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
           />
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="flex flex-col gap-1">
-            <label htmlFor="phone" className="text-sm font-semibold text-gray-700">Phone</label>
+            <label htmlFor="phone" className="text-sm font-semibold text-gray-700">{t("Phone")}</label>
             <input
               id="phone"
               name="phone"
@@ -212,14 +213,14 @@ export default function PatientForm({ onPatientAdded, onCancel, patient }: Patie
             />
           </div>
           <div className="flex flex-col gap-1">
-            <label htmlFor="email" className="text-sm font-semibold text-gray-700">Email</label>
+            <label htmlFor="email" className="text-sm font-semibold text-gray-700">{t("Email")}</label>
             <input
               id="email"
               name="email"
               type="email"
               value={form.email}
               onChange={handleChange}
-              placeholder="e.g. john@example.com"
+              placeholder={t("e.g. john@example.com")}
               className="p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
             />
           </div>
@@ -227,18 +228,18 @@ export default function PatientForm({ onPatientAdded, onCancel, patient }: Patie
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="flex flex-col gap-1">
-            <label htmlFor="emergency_contact_name" className="text-sm font-semibold text-gray-700">Emergency Contact Name</label>
+            <label htmlFor="emergency_contact_name" className="text-sm font-semibold text-gray-700">{t("Emergency Contact Name")}</label>
             <input
               id="emergency_contact_name"
               name="emergency_contact_name"
               value={form.emergency_contact_name}
               onChange={handleChange}
-              placeholder="e.g. Jane Doe"
+              placeholder={t("e.g. Jane Doe")}
               className="p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
             />
           </div>
           <div className="flex flex-col gap-1">
-            <label htmlFor="emergency_contact_phone" className="text-sm font-semibold text-gray-700">Emergency Contact Phone</label>
+            <label htmlFor="emergency_contact_phone" className="text-sm font-semibold text-gray-700">{t("Emergency Contact Phone")}</label>
             <input
               id="emergency_contact_phone"
               name="emergency_contact_phone"
@@ -251,31 +252,31 @@ export default function PatientForm({ onPatientAdded, onCancel, patient }: Patie
         </div>
 
         <div className="flex flex-col gap-1">
-          <label htmlFor="emergency_contact_relationship" className="text-sm font-semibold text-gray-700">Emergency Contact Relationship</label>
+          <label htmlFor="emergency_contact_relationship" className="text-sm font-semibold text-gray-700">{t("Emergency Contact Relationship")}</label>
           <input
             id="emergency_contact_relationship"
             name="emergency_contact_relationship"
             value={form.emergency_contact_relationship}
             onChange={handleChange}
-            placeholder="e.g. Spouse"
+            placeholder={t("e.g. Spouse")}
             className="p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
           />
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="flex flex-col gap-1">
-            <label htmlFor="insurance_provider" className="text-sm font-semibold text-gray-700">Insurance Provider</label>
+            <label htmlFor="insurance_provider" className="text-sm font-semibold text-gray-700">{t("Insurance Provider")}</label>
             <input
               id="insurance_provider"
               name="insurance_provider"
               value={form.insurance_provider}
               onChange={handleChange}
-              placeholder="e.g. Blue Cross"
+              placeholder={t("e.g. Blue Cross")}
               className="p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
             />
           </div>
           <div className="flex flex-col gap-1">
-            <label htmlFor="insurance_number" className="text-sm font-semibold text-gray-700">Insurance Number</label>
+            <label htmlFor="insurance_number" className="text-sm font-semibold text-gray-700">{t("Insurance Number")}</label>
             <input
               id="insurance_number"
               name="insurance_number"
@@ -288,25 +289,25 @@ export default function PatientForm({ onPatientAdded, onCancel, patient }: Patie
         </div>
 
         <div className="flex flex-col gap-1">
-          <label htmlFor="allergies" className="text-sm font-semibold text-gray-700">Allergies</label>
+          <label htmlFor="allergies" className="text-sm font-semibold text-gray-700">{t("Allergies")}</label>
           <textarea
             id="allergies"
             name="allergies"
             value={form.allergies}
             onChange={handleChange}
-            placeholder="e.g. Penicillin, Latex"
+            placeholder={t("e.g. Penicillin, Latex")}
             className="p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent h-20"
           />
         </div>
 
         <div className="flex flex-col gap-1">
-          <label htmlFor="medical_history" className="text-sm font-semibold text-gray-700">Medical History</label>
+          <label htmlFor="medical_history" className="text-sm font-semibold text-gray-700">{t("Medical History")}</label>
           <textarea
             id="medical_history"
             name="medical_history"
             value={form.medical_history}
             onChange={handleChange}
-            placeholder="e.g. Previous surgeries, chronic conditions"
+            placeholder={t("e.g. Previous surgeries, chronic conditions")}
             className="p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent h-20"
           />
         </div>
@@ -319,14 +320,14 @@ export default function PatientForm({ onPatientAdded, onCancel, patient }: Patie
             disabled={loading}
             className="px-6 py-2"
           >
-            Cancel
+            {t("Cancel")}
           </Button>
           <Button
             type="submit"
             disabled={loading}
             className="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white"
           >
-            {loading ? 'Saving...' : patient ? 'Update Patient' : 'Add Patient'}
+            {t(loading ? 'Saving...' : patient ? 'Update Patient' : 'Add Patient')}
           </Button>
         </div>
       </form>

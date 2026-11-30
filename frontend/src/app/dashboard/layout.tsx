@@ -7,6 +7,7 @@ import { ROUTES } from '@/lib/constants';
 import { Sidebar } from '@/components/layout/Sidebar';
 import { Header } from '@/components/layout/Header';
 import { LoadingSpinner } from '@/components/ui/loading-spinner';
+import { t } from '@/lib/i18n/translate';
 
 export default function DashboardLayout({
   children,
@@ -27,7 +28,7 @@ export default function DashboardLayout({
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="text-center space-y-4">
           <LoadingSpinner size="lg" />
-          <p className="text-muted-foreground">Loading GA</p>
+          <p className="text-muted-foreground">{t("Loading GA...")}</p>
         </div>
       </div>
     );

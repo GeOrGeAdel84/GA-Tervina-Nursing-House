@@ -98,6 +98,8 @@ export const ar: Record<string, string> = {
   "Blood Group": "فصيلة الدم",
   "Contact": "بيانات التواصل",
   "Last Visit": "آخر زيارة",
+  "Registered": "تاريخ التسجيل",
+  "With Insurance": "لديهم تأمين",
   "Next Appointment": "الموعد القادم",
   "Active Patients": "المرضى النشطون",
   "New This Month": "جديد هذا الشهر",

@@ -7,6 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Bill, BillCreate, BillUpdate, Patient } from '@/types/api';
 import { billingAPI, patientsAPI } from '@/lib/api';
+import { fullName } from '@/lib/utils';
 import BillForm from '@/components/forms/BillForm';
 import toast from 'react-hot-toast';
 import { t } from '@/lib/i18n/translate';
@@ -69,7 +70,7 @@ export default function BillList({ bills: initialBills, onBillsChange }: BillLis
     
     try {
       await billingAPI.delete(billId.toString());
-      setBills(prev => prev.filter(b => b.id !== billId.toString()));
+      setBills(prev => prev.filter(b => b.id !== billId));
       toast.success('Bill deleted successfully');
       if (onBillsChange) onBillsChange();
     } catch (error: any) {
@@ -86,9 +87,9 @@ export default function BillList({ bills: initialBills, onBillsChange }: BillLis
     setShowAddForm(true);
   };
 
-  const getPatientName = (patientId: string) => {
+  const getPatientName = (patientId: number) => {
     const patient = patients.find(p => p.id === patientId);
-    return patient ? patient.name : `Patient ${patientId}`;
+    return patient ? fullName(patient) : `Patient ${patientId}`;
   };
 
   const getStatusColor = (status: string) => {
@@ -155,30 +156,30 @@ export default function BillList({ bills: initialBills, onBillsChange }: BillLis
                     <tr key={bill.id} className="border-b border-gray-100 hover:bg-gray-50">
                       <td className="py-4 px-4">
                         <div>
-                          <p className="font-medium text-gray-900">{getPatientName(bill.patientId)}</p>
-                          <p className="text-sm text-gray-500">{bill.patientId}</p>
+                          <p className="font-medium text-gray-900">{getPatientName(bill.patient_id)}</p>
+                          <p className="text-sm text-gray-500">{bill.patient_id}</p>
                         </div>
                       </td>
                       <td className="py-4 px-4">
-                        <span className="font-medium text-gray-900">${bill.amount.toFixed(2)}</span>
+                        <span className="font-medium text-gray-900">${bill.total_amount.toFixed(2)}</span>
                       </td>
                       <td className="py-4 px-4">
                         <span className="text-sm text-gray-900">
-                          {new Date(bill.date).toLocaleDateString()}
+                          {new Date(bill.bill_date).toLocaleDateString()}
                         </span>
                       </td>
                       <td className="py-4 px-4">
                         <span className={`inline-flex px-2 py-1 text-xs font-medium rounded-full ${
-                          bill.status === 'paid' ? 'bg-green-100 text-green-800' :
-                          bill.status === 'cancelled' ? 'bg-red-100 text-red-800' :
-                          bill.status === 'overdue' ? 'bg-orange-100 text-orange-800' :
+                          bill.payment_status === 'paid' ? 'bg-green-100 text-green-800' :
+                          bill.payment_status === 'cancelled' ? 'bg-red-100 text-red-800' :
+                          bill.payment_status === 'partial' ? 'bg-orange-100 text-orange-800' :
                           'bg-yellow-100 text-yellow-800'
                         }`}>
-                          {t(bill.status)}
+                          {t(bill.payment_status)}
                         </span>
                       </td>
                       <td className="py-4 px-4">
-                        <span className="text-sm text-gray-900">{bill.description}</span>
+                        <span className="text-sm text-gray-900">{bill.notes ?? '-'}</span>
                       </td>
                       <td className="py-4 px-4">
                         <div className="flex items-center space-x-2">

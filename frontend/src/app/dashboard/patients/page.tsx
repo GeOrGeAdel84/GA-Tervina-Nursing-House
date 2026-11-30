@@ -10,7 +10,7 @@ import { AnimatedPieChart } from '@/components/charts/AnimatedPieChart';
 import { LoadingSpinner } from '@/components/ui/loading-spinner';
 import { patientsAPI, analyticsAPI } from '@/lib/api';
 import { Patient } from '@/types/api';
-import { cn } from '@/lib/utils';
+import { fullName, ageFromDob, formatDate } from '@/lib/utils';
 import { t } from '@/lib/i18n/translate';
 
 export default function PatientsPage() {
@@ -18,7 +18,6 @@ export default function PatientsPage() {
   const [filteredPatients, setFilteredPatients] = useState<Patient[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
-  const [statusFilter, setStatusFilter] = useState<string>('all');
   const [selectedPatient, setSelectedPatient] = useState<Patient | null>(null);
   const [showAddModal, setShowAddModal] = useState(false);
   const [analyticsData, setAnalyticsData] = useState<any>(null);
@@ -58,18 +57,14 @@ export default function PatientsPage() {
 
     if (searchTerm) {
       filtered = filtered.filter(patient =>
-        patient.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        patient.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        fullName(patient).toLowerCase().includes(searchTerm.toLowerCase()) ||
+        (patient.email ?? '').toLowerCase().includes(searchTerm.toLowerCase()) ||
         patient.phone.includes(searchTerm)
       );
     }
 
-    if (statusFilter !== 'all') {
-      filtered = filtered.filter(patient => patient.status === statusFilter);
-    }
-
     setFilteredPatients(filtered);
-  }, [patients, searchTerm, statusFilter]);
+  }, [patients, searchTerm]);
 
   const stats = [
     {
@@ -85,8 +80,8 @@ export default function PatientsPage() {
       color: 'blue' as const
     },
     {
-      title: 'Active Patients',
-      value: patients.filter(p => p.status === 'active').length,
+      title: 'With Insurance',
+      value: patients.filter(p => Boolean(p.insurance_provider)).length,
       change: '+8%',
       changeType: 'positive' as const,
       icon: (
@@ -110,7 +105,7 @@ export default function PatientsPage() {
     },
     {
       title: 'Avg. Age',
-      value: patients.length > 0 ? Math.round(patients.reduce((sum, p) => sum + p.age, 0) / patients.length) : 0,
+      value: patients.length > 0 ? Math.round(patients.reduce((sum, p) => sum + (ageFromDob(p.date_of_birth) ?? 0), 0) / patients.length) : 0,
       change: '+2%',
       changeType: 'neutral' as const,
       icon: (
@@ -121,23 +116,6 @@ export default function PatientsPage() {
       color: 'orange' as const
     }
   ];
-
-  const getStatusColor = (status: string) => {
-    switch (status) {
-      case 'active': return 'bg-green-100 text-green-800';
-      case 'inactive': return 'bg-gray-100 text-gray-800';
-      case 'pending': return 'bg-yellow-100 text-yellow-800';
-      default: return 'bg-gray-100 text-gray-800';
-    }
-  };
-
-  const formatDate = (date: Date) => {
-    return new Intl.DateTimeFormat('en-US', {
-      year: 'numeric',
-      month: 'short',
-      day: 'numeric'
-    }).format(date);
-  };
 
   if (isLoading) {
     return (
@@ -213,16 +191,6 @@ export default function PatientsPage() {
               />
             </div>
             <div className="flex gap-2">
-              <select
-                value={statusFilter}
-                onChange={(e) => setStatusFilter(e.target.value)}
-                className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-              >
-                <option value="all">{t("All Status")}</option>
-                <option value="active">{t("Active")}</option>
-                <option value="inactive">{t("Inactive")}</option>
-                <option value="pending">{t("Pending")}</option>
-              </select>
               <Button 
                 onClick={() => setShowAddModal(true)}
                 className="bg-blue-600 hover:bg-blue-700 text-white"
@@ -254,9 +222,7 @@ export default function PatientsPage() {
                   <th className="text-start py-4 px-6 font-semibold text-gray-900">{t("Contact")}</th>
                   <th className="text-start py-4 px-6 font-semibold text-gray-900">{t("Age/Gender")}</th>
                   <th className="text-start py-4 px-6 font-semibold text-gray-900">{t("Blood Type")}</th>
-                  <th className="text-start py-4 px-6 font-semibold text-gray-900">{t("Status")}</th>
-                  <th className="text-start py-4 px-6 font-semibold text-gray-900">{t("Last Visit")}</th>
-                  <th className="text-start py-4 px-6 font-semibold text-gray-900">{t("Next Appointment")}</th>
+                  <th className="text-start py-4 px-6 font-semibold text-gray-900">{t("Registered")}</th>
                   <th className="text-start py-4 px-6 font-semibold text-gray-900">{t("Actions")}</th>
                 </tr>
               </thead>
@@ -269,8 +235,7 @@ export default function PatientsPage() {
                   >
                     <td className="py-4 px-6">
                       <div>
-                        <div className="font-semibold text-gray-900">{patient.name}</div>
-                        <div className="text-sm text-gray-500">{patient.doctor}</div>
+                        <div className="font-semibold text-gray-900">{fullName(patient)}</div>
                       </div>
                     </td>
                     <td className="py-4 px-6">
@@ -281,27 +246,16 @@ export default function PatientsPage() {
                     </td>
                     <td className="py-4 px-6">
                       <div className="text-sm text-gray-900">
-                        {patient.age} years • {patient.gender}
+                        {ageFromDob(patient.date_of_birth) ?? '-'} years • {patient.gender}
                       </div>
                     </td>
                     <td className="py-4 px-6">
                       <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
-                        {patient.bloodType}
-                      </span>
-                    </td>
-                    <td className="py-4 px-6">
-                      <span className={cn(
-                        "inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium",
-                        getStatusColor(patient.status)
-                      )}>
-                        {t(patient.status)}
+                        {patient.blood_group ?? '-'}
                       </span>
                     </td>
                     <td className="py-4 px-6 text-sm text-gray-900">
-                      {formatDate(patient.lastVisit)}
-                    </td>
-                    <td className="py-4 px-6 text-sm text-gray-900">
-                      {patient.nextAppointment ? formatDate(patient.nextAppointment) : t('None')}
+                      {formatDate(patient.created_at)}
                     </td>
                     <td className="py-4 px-6">
                       <div className="flex space-x-2">

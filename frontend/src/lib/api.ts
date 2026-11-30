@@ -92,7 +92,7 @@ export const dashboardAPI = {
 // results so pages render; writes fail loudly instead of pretending to save.
 // Replace these once the matching FastAPI routers exist.
 // ---------------------------------------------------------------------------
-const notImplemented = (name: string) => async (): Promise<never> => {
+const notImplemented = (name: string) => async (_data?: unknown): Promise<never> => {
   throw new Error(`${name} is not available: the backend has no endpoint for it yet.`)
 }
 

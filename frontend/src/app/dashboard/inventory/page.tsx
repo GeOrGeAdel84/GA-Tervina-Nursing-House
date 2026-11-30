@@ -66,11 +66,11 @@ export default function InventoryPage() {
                 {items.map((item) => (
                   <tr key={item.id}>
                     <td className="font-medium">{item.name}</td>
-                    <td>{item.quantity}</td>
+                    <td>{item.current_quantity}</td>
                     <td>{item.unit}</td>
-                    <td>${item.price?.toFixed ? item.price.toFixed(2) : item.price}</td>
+                    <td>${item.unit_price.toFixed(2)}</td>
                     <td>{item.supplier}</td>
-                    <td>{t(item.status)}</td>
+                    <td>{t(item.current_quantity <= 0 ? 'out_of_stock' : item.current_quantity <= item.minimum_quantity ? 'low_stock' : 'in_stock')}</td>
                   </tr>
                 ))}
                 {items.length === 0 && (

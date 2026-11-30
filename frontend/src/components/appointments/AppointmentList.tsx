@@ -7,6 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Appointment, AppointmentCreate, AppointmentUpdate, Patient, Doctor } from '@/types/api';
 import { appointmentsAPI, patientsAPI, doctorsAPI } from '@/lib/api';
+import { fullName } from '@/lib/utils';
 import AppointmentForm from '@/components/forms/AppointmentForm';
 import toast from 'react-hot-toast';
 import { t } from '@/lib/i18n/translate';
@@ -67,7 +68,7 @@ export default function AppointmentList({ appointments: initialAppointments, onA
     }
   };
 
-  const handleDeleteAppointment = async (appointmentId: string) => {
+  const handleDeleteAppointment = async (appointmentId: number) => {
     if (!confirm('Are you sure you want to delete this appointment?')) return;
     
     try {
@@ -89,14 +90,14 @@ export default function AppointmentList({ appointments: initialAppointments, onA
     setShowAddForm(true);
   };
 
-  const getPatientName = (patientId: string) => {
+  const getPatientName = (patientId: number) => {
     const patient = patients.find(p => p.id === patientId);
-    return patient ? patient.name : `Patient ${patientId}`;
+    return patient ? fullName(patient) : `Patient ${patientId}`;
   };
 
-  const getDoctorName = (doctorId: string) => {
+  const getDoctorName = (doctorId: number) => {
     const doctor = doctors.find(d => d.id === doctorId);
-    return doctor ? doctor.name : `Doctor ${doctorId}`;
+    return doctor ? fullName(doctor) : `Doctor ${doctorId}`;
   };
 
   const getStatusColor = (status: string) => {
@@ -159,29 +160,29 @@ export default function AppointmentList({ appointments: initialAppointments, onA
                     <tr key={appointment.id} className="border-b border-gray-100 hover:bg-gray-50">
                       <td className="py-4 px-4">
                         <div>
-                          <p className="font-medium text-gray-900">{getPatientName(appointment.patientId)}</p>
-                          <p className="text-sm text-gray-500">{appointment.patientId}</p>
+                          <p className="font-medium text-gray-900">{getPatientName(appointment.patient_id)}</p>
+                          <p className="text-sm text-gray-500">{appointment.patient_id}</p>
                         </div>
                       </td>
                       <td className="py-4 px-4">
                         <div>
-                          <p className="font-medium text-gray-900">{getDoctorName(appointment.doctorId)}</p>
-                          <p className="text-sm text-gray-500">{appointment.doctorId}</p>
+                          <p className="font-medium text-gray-900">{getDoctorName(appointment.doctor_id)}</p>
+                          <p className="text-sm text-gray-500">{appointment.doctor_id}</p>
                         </div>
                       </td>
                       <td className="py-4 px-4">
                         <div>
                           <p className="font-medium text-gray-900">
-                            {new Date(appointment.date).toLocaleDateString()}
+                            {new Date(appointment.scheduled_datetime).toLocaleDateString()}
                           </p>
-                          <p className="text-sm text-gray-500">{appointment.time}</p>
+                          <p className="text-sm text-gray-500">{new Date(appointment.scheduled_datetime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</p>
                         </div>
                       </td>
                       <td className="py-4 px-4">
-                        <span className="text-sm text-gray-900">{appointment.duration} {t("min")}</span>
+                        <span className="text-sm text-gray-900">{appointment.duration_minutes} {t("min")}</span>
                       </td>
                       <td className="py-4 px-4">
-                        <span className="text-sm text-gray-900">{appointment.type}</span>
+                        <span className="text-sm text-gray-900">{appointment.reason}</span>
                       </td>
                       <td className="py-4 px-4">
                         <span className={`inline-flex px-2 py-1 text-xs font-medium rounded-full ${

@@ -19,7 +19,7 @@ import {
 import { doctorsAPI } from '@/lib/api'
 import DoctorForm from '@/components/forms/DoctorForm'
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
-import { formatDate } from '@/lib/utils'
+import { formatDate, fullName } from '@/lib/utils'
 import type { Doctor } from '@/types/api'
 import toast from 'react-hot-toast'
 import { t } from '@/lib/i18n/translate';
@@ -69,7 +69,7 @@ export default function DoctorsPage() {
   }
 
   const filteredDoctors = doctors.filter(doctor =>
-    doctor.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    fullName(doctor).toLowerCase().includes(searchTerm.toLowerCase()) ||
     doctor.specialization.toLowerCase().includes(searchTerm.toLowerCase()) ||
     doctor.email.toLowerCase().includes(searchTerm.toLowerCase())
   )
@@ -173,25 +173,25 @@ export default function DoctorsPage() {
                           </div>
                           <div>
                             <p className="font-medium text-gray-900">
-                              Dr. {doctor.name}
+                              Dr. {fullName(doctor)}
                             </p>
                             <p className="text-sm text-gray-500">{doctor.email}</p>
                           </div>
                         </div>
                       </td>
                       <td className="py-4 px-4">
-                        <Badge variant="secondary">{doctor.id}</Badge>
+                        <Badge variant="secondary">{doctor.doctor_id}</Badge>
                       </td>
                       <td className="py-4 px-4">
                         <p className="text-gray-900">{doctor.specialization}</p>
-                        <p className="text-sm text-gray-500">{doctor.education}</p>
+                        <p className="text-sm text-gray-500">{doctor.qualification}</p>
                       </td>
                       <td className="py-4 px-4">
                         <p className="text-gray-900" dir="ltr">{doctor.phone}</p>
                       </td>
                       <td className="py-4 px-4">
-                        <Badge className={getStatusColor(doctor.status)}>
-                          {t(doctor.status)}
+                        <Badge className={getStatusColor(doctor.is_active ? 'active' : 'inactive')}>
+                          {t(doctor.is_active ? 'active' : 'inactive')}
                         </Badge>
                       </td>
                       <td className="py-4 px-4">
